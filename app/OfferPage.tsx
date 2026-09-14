@@ -1,4 +1,4 @@
-import {email, signature, legalCompany, legalNip, legalRegon, TopBar, Footer, type Locale} from "./SiteChrome";
+import {email, facebook, signature, legalCompany, legalNip, legalRegon, TopBar, Footer, type Locale} from "./SiteChrome";
 import BriefForm from "./lead/BriefForm";
 import {planHref} from "./lead/brief-payload.ts";
 import {SITE} from "./site";
@@ -15,7 +15,7 @@ type Plan = {
 
 const copy = {
   en: {
-    nav: [["Flow", "#flow"], ["Full pack", "#full-pack"], ["Packages", "#packages"], ["Support", "#care"], ["FAQ", "#faq"], ["Studio", "/en/"]],
+    nav: [["Flow", "#flow"], ["Full pack", "#full-pack"], ["Packages", "#packages"], ["Support", "#care"], ["FAQ", "#faq"], ["Private AI", "/en/private-ai/"], ["Studio", "/en/"]],
     langHref: "/strony/",
     langLabel: "PL",
     eyebrow: "Websites and online shops · for businesses in Poland",
@@ -65,7 +65,7 @@ const copy = {
     footer: "Websites · online shops · ongoing support · Kraków",
   },
   pl: {
-    nav: [["Przebieg", "#flow"], ["Full pack", "#full-pack"], ["Pakiety", "#packages"], ["Opieka", "#care"], ["Pytania", "#faq"], ["Automatyzacje", "/automatyzacje/"], ["Studio", "/"]],
+    nav: [["Przebieg", "#flow"], ["Full pack", "#full-pack"], ["Pakiety", "#packages"], ["Opieka", "#care"], ["Pytania", "#faq"], ["Automatyzacje", "/automatyzacje/"], ["Prywatne AI", "/prywatne-ai/"], ["Studio", "/"]],
     langHref: "/en/websites/",
     langLabel: "EN",
     eyebrow: "Strony i sklepy internetowe · dla firm w Polsce",
@@ -137,7 +137,7 @@ export default function OfferPage({locale}: {locale: Locale}) {
     "@context": "https://schema.org",
     "@type": "Service",
     name: isPl ? "Strony internetowe i sklepy online dla firm" : "Web design and online shops for businesses",
-    provider: {"@type": "ProfessionalService", name: "One Good Engineer & Co.", legalName: legalCompany, url: `${SITE}/`, email, taxID: legalNip, identifier: legalRegon, address: {"@type": "PostalAddress", addressLocality: "Kraków", addressCountry: "PL"}},
+    provider: {"@type": "ProfessionalService", name: "One Good Engineer & Co.", legalName: legalCompany, url: `${SITE}/`, email, taxID: legalNip, identifier: legalRegon, sameAs: [facebook], address: {"@type": "PostalAddress", addressLocality: "Kraków", addressCountry: "PL"}},
     areaServed: "Poland",
     url: pageUrl,
     offers: [...c.plans, ...c.care].map((plan) => ({"@type": "Offer", name: plan.name, price: priceOf(plan.price), priceCurrency: "PLN", description: plan.lead})),

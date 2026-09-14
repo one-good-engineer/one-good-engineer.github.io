@@ -1,4 +1,4 @@
-import { email, signature, brand, TopBar, Footer, type Locale } from "./SiteChrome";
+import { email, facebook, signature, brand, TopBar, Footer, type Locale } from "./SiteChrome";
 import { SITE } from "./site";
 
 const copy = {
@@ -10,6 +10,7 @@ const copy = {
       ["About", "#studio"],
       ["Pricing", "#billing"],
       ["Websites", "/en/websites/"],
+      ["Private AI", "/en/private-ai/"],
     ],
     langHref: "/",
     langLabel: "PL",
@@ -175,6 +176,7 @@ const copy = {
       ["Rozliczenie", "#billing"],
       ["Strony i sklepy", "/strony/"],
       ["Automatyzacje", "/automatyzacje/"],
+      ["Prywatne AI", "/prywatne-ai/"],
     ],
     langHref: "/en/",
     langLabel: "EN",
@@ -367,7 +369,7 @@ export default function LandingPage({ locale }: { locale: Locale }) {
       "LLM Evaluation",
       "AI Cost Optimization",
     ],
-    sameAs: ["https://github.com/krystiangw"],
+    sameAs: ["https://github.com/krystiangw", facebook],
   };
 
   return (
