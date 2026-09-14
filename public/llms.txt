@@ -13,6 +13,12 @@ Contact: kontakt@onegoodengineer.pl
 
 Pierwszy projekt zaczyna się od jednego procesu i próbki legalnie udostępnionych danych. Porównujemy zmianę procesu, gotowe narzędzie, API i model prywatny. Nie zakładamy, że lokalny model zawsze będzie tańszy. Zakres pilota, kryteria odbioru i dalszy koszt utrzymania są ustalane przed startem. Na początek nie przesyłaj haseł, kluczy API ani danych klientów.
 
+Najlepsze pierwsze zastosowania to reklamacje i gwarancje, asystent AI do dokumentów, serwis i helpdesk, sprzedaż B2B, onboarding pracowników oraz ekstrakcja danych z dokumentów. Demonstracyjny workflow reklamacji działa lokalnie na Macu: zgłoszenie ze zdjęciami przechodzi przez wyszukiwanie procedur RAG, analizę, deterministyczne reguły, akceptację człowieka i lokalny dziennik audytowy. To PoC na fikcyjnych danych, nie wdrożenie klienta.
+
+## Lokalny model AI dla firmy, API czy hybryda
+
+[Poradnik o lokalnych modelach AI dla firm](https://onegoodengineer.pl/lokalne-ai-dla-firm/) porównuje trzy architektury. Lokalny LLM ma sens przy twardym wymogu pozostawienia danych w infrastrukturze, pracy bez internetu albo dużym i stabilnym wolumenie wąskiego zadania. Biznesowe API zwykle daje szybszy start i lepszą jakość przy małym lub zmiennym wolumenie. W architekturze hybrydowej dokumenty, uprawnienia, reguły i audyt pozostają po stronie firmy, a do modelu trafia tylko minimalny, oczyszczony kontekst.
+
 ## Audyt procesów, automatyzacje i integracje dla firm w Polsce
 
 [Polska oferta automatyzacji i integracji](https://onegoodengineer.pl/automatyzacje/) obejmuje sprzedaż i obsługę klienta, realizację usług i zleceń, dokumenty i administrację oraz raportowanie i przepływ danych między systemami. Jest skierowana do firm usługowych i B2B, z Krakowa i całej Polski.

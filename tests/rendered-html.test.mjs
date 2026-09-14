@@ -12,6 +12,7 @@ const readPages = () =>
 const readAutomation = () => readFile(new URL("automatyzacje/index.html", root), "utf8");
 const readPrivateAI = () => readFile(new URL("prywatne-ai/index.html", root), "utf8");
 const readPrivateAIEnglish = () => readFile(new URL("en/private-ai/index.html", root), "utf8");
+const readLocalAIGuide = () => readFile(new URL("lokalne-ai-dla-firm/index.html", root), "utf8");
 const readOfferPages = () =>
   Promise.all([
     readFile(new URL("en/websites/index.html", root), "utf8"),
@@ -115,7 +116,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/en/private-ai/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/en/private-ai/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -174,12 +175,35 @@ test("exports the private AI business profile with its guardrails", async () => 
   assert.match(page, /model lokalny.*europejską chmurę.*gotowe API/s);
   assert.match(page, /href="\/automatyzacje\/"/);
   assert.match(page, /href="\/strony\/"/);
+  assert.match(page, /Asystent AI do dokumentów/);
+  assert.match(page, /Reklamacje i gwarancje/);
+  assert.match(page, /Działający proof of concept/);
+  assert.match(page, /href="\/lokalne-ai-dla-firm\/"/);
+  assert.match(page, /"@type":"Service"/);
+  assert.match(page, /"@type":"FAQPage"/);
   assert.match(page, /action="https:\/\/formspree\.io\/f\/xnogenpm" method="POST"/);
   assert.match(english, /Private AI for businesses/);
   assert.match(english, /Data and process audit/);
   assert.match(english, /name="companyIndustry"/);
   assert.match(english, /Send process description/);
   assert.match(english, /action="https:\/\/formspree\.io\/f\/xnogenpm" method="POST"/);
+});
+
+test("exports a useful local AI decision guide and links it to the service", async () => {
+  const [guide, privateAI, llms, sitemap] = await Promise.all([
+    readLocalAIGuide(),
+    readPrivateAI(),
+    readFile(new URL("llms.txt", root), "utf8"),
+    readFile(new URL("sitemap.xml", root), "utf8"),
+  ]);
+
+  assert.match(guide, /Lokalny model AI dla firmy: kiedy ma sens/);
+  for (const phrase of ["Model lokalny lub on-premise", "Biznesowe API", "Architektura hybrydowa", "Porównuj koszt skończonej sprawy", "50 do 100"]) assert.match(guide, new RegExp(phrase));
+  assert.match(guide, /rel="canonical" href="https:\/\/onegoodengineer\.pl\/lokalne-ai-dla-firm\/"/);
+  assert.match(guide, /href="\/prywatne-ai\/#konsultacja"/);
+  assert.match(privateAI, /href="\/lokalne-ai-dla-firm\/"/);
+  assert.match(llms, /lokalne-ai-dla-firm/);
+  assert.match(sitemap, /lokalne-ai-dla-firm/);
 });
 
 test("keeps the copy free of em dashes and en dashes", async () => {
