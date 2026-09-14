@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ConsentBanner } from "./analytics/Consent";
 import { SITE } from "./site";
 
 const geistSans = Geist({
@@ -78,6 +79,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable}`}
       >
         {children}
+        <ConsentBanner />
         {/* Same GoatCounter account as the portfolio, so the paths are prefixed to stay separable. */}
         <script
           dangerouslySetInnerHTML={{

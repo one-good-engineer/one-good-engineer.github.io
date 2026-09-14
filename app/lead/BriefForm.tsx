@@ -3,6 +3,7 @@
 import {FormEvent, useEffect, useRef, useState} from "react";
 import {email, type Locale} from "../SiteChrome";
 import {buildBriefPayload, planFromHash} from "./brief-payload.ts";
+import FormDone from "./FormDone";
 import {LEAD_ENDPOINT, sourceOf, submitLead} from "./formspree.ts";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -20,6 +21,8 @@ const copy = {
     send: "Start the brief",
     sending: "Sending...",
     aside: "One minute here. The ten brief questions come back automatically by email, and the 24 hours start when you answer them.",
+    sentTitle: "Sent.",
+    again: "Send another enquiry",
     sent: "Thank you. The brief questions are on their way to you; the 24 hours to three working versions start when your answers arrive.",
     error: "The submission was not confirmed. Your answers are still in the form. Try again in a moment or ",
     errorLink: "send them by email",
@@ -36,6 +39,8 @@ const copy = {
     send: "Zacznij brief",
     sending: "Wysyłam...",
     aside: "Tu minuta. Dziesięć pytań briefu wraca automatycznie mailem, a 24 godziny liczą się od Twoich odpowiedzi.",
+    sentTitle: "Wysłane.",
+    again: "Wyślij kolejne zgłoszenie",
     sent: "Dziękuję. Pytania briefu są w drodze do Ciebie; 24 godziny do trzech działających wersji liczą się od Twoich odpowiedzi.",
     error: "Nie udało się potwierdzić wysyłki. Twoje odpowiedzi zostały w formularzu. Spróbuj ponownie za chwilę albo ",
     errorLink: "wyślij je mailem",
@@ -90,6 +95,7 @@ export default function BriefForm({locale, plans}: {locale: Locale; plans: reado
 
   return (
     <form ref={formRef} className="lead-form" action={LEAD_ENDPOINT} method="POST" onSubmit={handleSubmit} onChange={() => {if (!inFlight.current) setStatus("idle");}} aria-busy={status === "sending"}>
+      {status === "sent" ? <FormDone title={t.sentTitle} again={{label: t.again, onClick: () => setStatus("idle")}}>{t.sent}</FormDone> : (
       <fieldset className="lead-fields" disabled={status === "sending"}>
         <div className="form-grid">
           <label><span>{t.name}</span><input name="name" autoComplete="given-name" maxLength={120} required /></label>
@@ -110,8 +116,8 @@ export default function BriefForm({locale, plans}: {locale: Locale; plans: reado
           <p>{t.aside}</p>
         </div>
       </fieldset>
+      )}
       <div className={`form-status ${status}`} aria-live="polite">
-        {status === "sent" ? t.sent : null}
         {status === "error" ? <>{t.error}<a href={`mailto:${email}`}>{t.errorLink}</a>.</> : null}
       </div>
     </form>

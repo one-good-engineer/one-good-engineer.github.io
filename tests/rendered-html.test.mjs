@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const root = new URL("../dist/client/", import.meta.url);
@@ -14,6 +14,11 @@ const readOfferPages = () =>
   Promise.all([
     readFile(new URL("en/websites/index.html", root), "utf8"),
     readFile(new URL("strony/index.html", root), "utf8"),
+  ]);
+const readPrivacyPages = () =>
+  Promise.all([
+    readFile(new URL("prywatnosc/index.html", root), "utf8"),
+    readFile(new URL("en/privacy/index.html", root), "utf8"),
   ]);
 
 test("exports the Polish and English pages for GitHub Pages", async () => {
@@ -106,7 +111,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -151,7 +156,7 @@ test("describes the delivery loop with the human review step intact", async () =
 });
 
 test("keeps the copy free of em dashes and en dashes", async () => {
-  const pages = [...(await readPages()), ...(await readOfferPages()), await readAutomation()];
+  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation()];
   const bodyOf = (page) => page.slice(page.indexOf("<body"));
 
   for (const page of pages) {
@@ -281,4 +286,48 @@ test("exports old paths as noindex redirects and excludes them from the sitemap"
 test("does not retain starter preview metadata or content", async () => {
   const polish = await readFile(new URL("index.html", root), "utf8");
   assert.doesNotMatch(polish, /codex-preview|Your site is taking shape|SkeletonPreview/i);
+});
+
+test("publishes the privacy policy in both languages, linked from every page", async () => {
+  const [polish, english] = await readPrivacyPages();
+  const pages = [...(await readPages()), ...(await readOfferPages()), await readAutomation()];
+
+  assert.match(polish, new RegExp(`rel="canonical" href="${SITE}/prywatnosc/"`));
+  assert.match(english, new RegExp(`rel="canonical" href="${SITE}/en/privacy/"`));
+  assert.match(polish, /hrefLang="en" href="[^"]*\/en\/privacy\/"/);
+  assert.match(english, /hrefLang="pl" href="[^"]*\/prywatnosc\/"/);
+  for (const page of pages) assert.match(page, /href="\/(prywatnosc|en\/privacy)\/"/);
+});
+
+test("names in the policy what the analytics actually do, including the recordings", async () => {
+  const [polish, english] = await readPrivacyPages();
+
+  assert.match(polish, /PostHog/);
+  assert.match(polish, /GoatCounter/);
+  assert.match(polish, /art\. 6 ust\. 1 lit\. a RODO/);
+  assert.match(polish, /rejestruje ruch po stronie/);
+  assert.match(polish, /wycofać/);
+  assert.match(english, /GDPR art\. 6\(1\)\(a\)/);
+  assert.match(english, /records on-page activity/);
+  for (const page of [polish, english]) assert.match(page, /Formspree/);
+});
+
+test("decides consent in the browser, never in the exported HTML", async () => {
+  const pages = [...(await readPages()), ...(await readPrivacyPages())];
+
+  // A banner baked into the export would be wrong for everyone who already answered.
+  for (const page of pages) assert.doesNotMatch(page, /class="consent"/);
+});
+
+test("ships the PostHog key and the EU host the policy promises", async () => {
+  const chunks = new URL("_next/static/chunks/", root);
+  const bundles = await Promise.all(
+    (await readdir(chunks)).filter((name) => name.endsWith(".js")).map((name) => readFile(new URL(name, chunks), "utf8")),
+  );
+  const withPostHog = bundles.filter((bundle) => bundle.includes("phc_mP3DjKTPq4PPGy5rmih7PJikukbXyNJSe98mfsQz3swA"));
+
+  // posthog-js carries the US host as its own built-in default, so the EU host is only
+  // real if our own init passes it. That is what this asserts, next to our key.
+  assert.equal(withPostHog.length, 1, "the project key ships exactly once");
+  assert.match(withPostHog[0], /https:\/\/eu\.i\.posthog\.com/);
 });

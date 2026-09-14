@@ -14,6 +14,8 @@ const routeSources = {
   "en/websites": ["app/en/websites", "app/OfferPage.tsx", "app/lead"],
   strony: ["app/strony", "app/OfferPage.tsx", "app/lead"],
   automatyzacje: ["app/automatyzacje"],
+  prywatnosc: ["app/prywatnosc", "app/PrivacyPage.tsx", "app/analytics"],
+  "en/privacy": ["app/en/privacy", "app/PrivacyPage.tsx", "app/analytics"],
 };
 const redirects = {
   pl: "",

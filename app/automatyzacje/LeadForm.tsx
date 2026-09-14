@@ -1,6 +1,7 @@
 "use client";
 
 import {FormEvent, useRef, useState} from "react";
+import FormDone from "../lead/FormDone";
 import {email} from "../SiteChrome";
 import {buildLeadMessage} from "./lead-message";
 import {buildLeadPayload, LEAD_ENDPOINT, submitLead} from "./lead-submit";
@@ -38,6 +39,7 @@ export default function LeadForm() {
 
   return (
     <form className="lead-form" action={LEAD_ENDPOINT} method="POST" onSubmit={handleSubmit} onChange={() => {if (!inFlight.current) setStatus("idle");}} aria-busy={status === "sending"}>
+      {status === "sent" ? <FormDone title="Wysłane." again={{label: "Wyślij kolejne zgłoszenie", onClick: () => setStatus("idle")}}>Dziękuję, wiadomość została wysłana. Odezwę się, żeby ustalić termin rozmowy.</FormDone> : (
       <fieldset className="lead-fields" disabled={status === "sending"}>
       <input type="hidden" name="subject" value="One Good Engineer - nowe zapytanie o proces" />
       <div className="form-grid">
@@ -87,8 +89,8 @@ export default function LeadForm() {
         <p>Odpowiadam osobiście. Pierwsza rozmowa trwa 20 minut i nic nie kosztuje.</p>
       </div>
       </fieldset>
+      )}
       <div className={`form-status ${status}`} aria-live="polite">
-        {status === "sent" ? "Dziękuję, wiadomość została wysłana. Odezwę się, żeby ustalić termin rozmowy." : null}
         {status === "error" ? <>Nie udało się potwierdzić wysyłki. Twoje dane pozostały w formularzu. Spróbuj ponownie za chwilę lub <a href={`mailto:${email}`}>napisz e-mail</a>.</> : null}
       </div>
     </form>
