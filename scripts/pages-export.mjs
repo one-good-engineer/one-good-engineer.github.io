@@ -16,6 +16,7 @@ const routeSources = {
   automatyzacje: ["app/automatyzacje"],
   "prywatne-ai": ["app/prywatne-ai"],
   "lokalne-ai-dla-firm": ["app/lokalne-ai-dla-firm"],
+  "blog/lokalne-ai-do-reklamacji-na-macu": ["app/blog/lokalne-ai-do-reklamacji-na-macu"],
   "en/private-ai": ["app/en/private-ai", "app/prywatne-ai"],
   prywatnosc: ["app/prywatnosc", "app/PrivacyPage.tsx", "app/analytics"],
   "en/privacy": ["app/en/privacy", "app/PrivacyPage.tsx", "app/analytics"],

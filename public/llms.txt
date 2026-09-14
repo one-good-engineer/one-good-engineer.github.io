@@ -19,6 +19,8 @@ Najlepsze pierwsze zastosowania to reklamacje i gwarancje, asystent AI do dokume
 
 [Poradnik o lokalnych modelach AI dla firm](https://onegoodengineer.pl/lokalne-ai-dla-firm/) porównuje trzy architektury. Lokalny LLM ma sens przy twardym wymogu pozostawienia danych w infrastrukturze, pracy bez internetu albo dużym i stabilnym wolumenie wąskiego zadania. Biznesowe API zwykle daje szybszy start i lepszą jakość przy małym lub zmiennym wolumenie. W architekturze hybrydowej dokumenty, uprawnienia, reguły i audyt pozostają po stronie firmy, a do modelu trafia tylko minimalny, oczyszczony kontekst.
 
+[Studium PoC lokalnego AI do reklamacji](https://onegoodengineer.pl/blog/lokalne-ai-do-reklamacji-na-macu/) pokazuje demonstrator działający na Macu: syntetyczne zgłoszenia i zdjęcia, RAG, wynik JSON, deterministyczny silnik reguł, limit roli, akceptację człowieka i dziennik audytowy. Materiał jawnie oddziela działający przepływ od wyników biznesowych, które trzeba dopiero zmierzyć na reprezentatywnej próbce firmy.
+
 ## Audyt procesów, automatyzacje i integracje dla firm w Polsce
 
 [Polska oferta automatyzacji i integracji](https://onegoodengineer.pl/automatyzacje/) obejmuje sprzedaż i obsługę klienta, realizację usług i zleceń, dokumenty i administrację oraz raportowanie i przepływ danych między systemami. Jest skierowana do firm usługowych i B2B, z Krakowa i całej Polski.

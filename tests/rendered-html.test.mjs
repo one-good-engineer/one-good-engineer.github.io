@@ -13,6 +13,7 @@ const readAutomation = () => readFile(new URL("automatyzacje/index.html", root),
 const readPrivateAI = () => readFile(new URL("prywatne-ai/index.html", root), "utf8");
 const readPrivateAIEnglish = () => readFile(new URL("en/private-ai/index.html", root), "utf8");
 const readLocalAIGuide = () => readFile(new URL("lokalne-ai-dla-firm/index.html", root), "utf8");
+const readComplaintAIArticle = () => readFile(new URL("blog/lokalne-ai-do-reklamacji-na-macu/index.html", root), "utf8");
 const readOfferPages = () =>
   Promise.all([
     readFile(new URL("en/websites/index.html", root), "utf8"),
@@ -116,7 +117,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/en/private-ai/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -179,6 +180,7 @@ test("exports the private AI business profile with its guardrails", async () => 
   assert.match(page, /Reklamacje i gwarancje/);
   assert.match(page, /Działający proof of concept/);
   assert.match(page, /href="\/lokalne-ai-dla-firm\/"/);
+  assert.match(page, /href="\/blog\/lokalne-ai-do-reklamacji-na-macu\/"/);
   assert.match(page, /"@type":"Service"/);
   assert.match(page, /"@type":"FAQPage"/);
   assert.match(page, /action="https:\/\/formspree\.io\/f\/xnogenpm" method="POST"/);
@@ -187,6 +189,22 @@ test("exports the private AI business profile with its guardrails", async () => 
   assert.match(english, /name="companyIndustry"/);
   assert.match(english, /Send process description/);
   assert.match(english, /action="https:\/\/formspree\.io\/f\/xnogenpm" method="POST"/);
+});
+
+test("publishes the complaint AI case study with real demo images and honest limits", async () => {
+  const [article, sitemap, llms] = await Promise.all([
+    readComplaintAIArticle(),
+    readFile(new URL("sitemap.xml", root), "utf8"),
+    readFile(new URL("llms.txt", root), "utf8"),
+  ]);
+
+  assert.match(article, /Lokalne AI do obsługi reklamacji/);
+  for (const phrase of ["RMA-1042", "RMA-1043", "RMA-1044", "Policy engine", "Nie zmierzyliśmy jeszcze oszczędności u klienta"]) assert.match(article, new RegExp(phrase));
+  for (const image of ["sterownik", "wyswietlacz", "czujnik"]) assert.match(article, new RegExp(`/blog/lokalne-ai-reklamacje/${image}\\.jpg`));
+  assert.match(article, /"@type":"BlogPosting"/);
+  assert.match(article, /href="\/prywatne-ai\/#konsultacja"/);
+  assert.match(sitemap, /blog\/lokalne-ai-do-reklamacji-na-macu/);
+  assert.match(llms, /Studium PoC lokalnego AI do reklamacji/);
 });
 
 test("exports a useful local AI decision guide and links it to the service", async () => {
@@ -207,7 +225,7 @@ test("exports a useful local AI decision guide and links it to the service", asy
 });
 
 test("keeps the copy free of em dashes and en dashes", async () => {
-  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation(), await readPrivateAI(), await readPrivateAIEnglish()];
+  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation(), await readPrivateAI(), await readPrivateAIEnglish(), await readComplaintAIArticle()];
   const bodyOf = (page) => page.slice(page.indexOf("<body"));
 
   for (const page of pages) {
