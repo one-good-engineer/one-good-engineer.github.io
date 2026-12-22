@@ -7,7 +7,7 @@ import {INTEGRATIONS_OG_IMAGE, SITE} from "../site";
 const link = (href: string, label: string) => <a href={href} target="_blank" rel="noreferrer">{label}</a>;
 
 const openaiSubmission = "https://developers.openai.com/plugins/deploy/submission";
-const openaiGuidelines = "https://developers.openai.com/apps-sdk/app-submission-guidelines";
+const openaiGuidelines = "https://developers.openai.com/plugins/plugin-guidelines";
 const claudeSuggested = "https://claude.com/docs/connectors/building/directory-vs-custom";
 const claudeSubmission = "https://claude.com/docs/connectors/building/submission";
 const claudeReview = "https://claude.com/docs/connectors/building/review-criteria";
