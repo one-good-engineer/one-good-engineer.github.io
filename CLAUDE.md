@@ -56,6 +56,12 @@ The AI and MCP work is the **proof**, not the pitch.
 - **The offer prices live in three places and must agree**: `OfferPage.tsx` (both languages),
   `public/llms.txt` and the JSON-LD the page emits. A test compares them, so change all three.
 
+- **Integration prices live in `app/integracje-chatgpt-claude/packages.ts`** and are repeated in
+  `public/llms.txt`, the page metadata and the hero line. A test compares them. The offer has its own
+  page so the home page can keep selling the delivery model.
+- **Platform facts in `app/blog/PlatformGuide.tsx` are dated.** Re-read the linked OpenAI, Anthropic
+  and Google pages before changing the date.
+
 ## Traps this repo has already sprung twice
 
 Both were the same mistake: a child-combinator selector on `span` also matching the logo, because
