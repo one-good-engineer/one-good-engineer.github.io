@@ -174,8 +174,6 @@ const copy = {
       ["Usługi", "#services"],
       ["Realizacje", "#work"],
       ["Metoda", "#method"],
-      ["O mnie", "#studio"],
-      ["Rozliczenie", "#billing"],
       ["Strony i sklepy", "/strony/"],
       ["Automatyzacje", "/automatyzacje/"],
       ["Prywatne AI", "/prywatne-ai/"],

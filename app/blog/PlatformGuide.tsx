@@ -74,9 +74,9 @@ const copy: Record<Locale, Copy> = {
         <p>Agent Rynku ma publiczny serwer MCP z danymi warszawskiej giełdy. 22 grudnia 2026 zwracał 92 narzędzia, z czego sześć działało bez logowania. Cztery decyzje przydadzą się w innych produktach.</p>
         <p><strong>Część danych jest dostępna od razu.</strong> Agent dostaje pierwszą odpowiedź bez zakładania konta. Logowanie pojawia się przy portfelu i alertach.</p>
         <p><strong>Opis narzędzia zaczyna się od sytuacji użytkownika.</strong> Model wybiera narzędzie na podstawie opisu, więc nazwa funkcji to za mało:</p>
-        <pre tabIndex={0}><code>{toolDescription}</code></pre>
+        <pre><code>{toolDescription}</code></pre>
         <p><strong>Każda odpowiedź niesie link, który da się zmierzyć.</strong> Parametry mówią, z jakiego klienta i narzędzia przyszło wejście:</p>
-        <pre tabIndex={0}><code>{trackedLink}</code></pre>
+        <pre><code>{trackedLink}</code></pre>
         <p><strong>Brak danych jest nazwany.</strong> Serwer odróżnia zero od braku informacji. Bez tego model łatwo uzupełni lukę zmyśloną liczbą.</p>
       </>},
       {id: "start", title: "Od czego zacząć", body: <>
@@ -127,9 +127,9 @@ const copy: Record<Locale, Copy> = {
         <p>Agent Rynku has a public MCP server with Warsaw Stock Exchange data. On 22 December 2026 it returned 92 tools, six of which worked without signing in. Four decisions carry over to other products.</p>
         <p><strong>Some data is available straight away.</strong> The agent gets a first answer without creating an account. Sign-in appears with the portfolio and alerts.</p>
         <p><strong>A tool description starts from the user&apos;s situation.</strong> The model picks a tool by its description, so a function name is not enough:</p>
-        <pre tabIndex={0}><code>{toolDescription}</code></pre>
+        <pre><code>{toolDescription}</code></pre>
         <p><strong>Every answer carries a link that can be measured.</strong> The parameters say which client and tool a visit came from:</p>
-        <pre tabIndex={0}><code>{trackedLink}</code></pre>
+        <pre><code>{trackedLink}</code></pre>
         <p><strong>Missing data is named.</strong> The server separates zero from no information. Without that, a model easily fills the gap with an invented number.</p>
       </>},
       {id: "start", title: "Where to start", body: <>

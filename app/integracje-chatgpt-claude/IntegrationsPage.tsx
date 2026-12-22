@@ -150,7 +150,7 @@ export default function IntegrationsPage({locale}: {locale: Locale}) {
 
         <section className="integrations-section integrations-proof section-pad" id={id.proof}>
           <div><h2>{c.proofTitle}</h2><p>{c.proofBody}</p><a className="text-link" href="https://agentrynku.pl/mcp" target="_blank" rel="noreferrer">{c.proofLink}<span aria-hidden="true">↗</span></a></div>
-          <div className="proof-terminal"><pre tabIndex={0}><code>{curl}</code></pre><dl>{c.proof.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl></div>
+          <div className="proof-terminal"><pre><code>{curl}</code></pre><dl>{c.proof.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl></div>
         </section>
 
         <section className="integrations-section integrations-market section-pad">
