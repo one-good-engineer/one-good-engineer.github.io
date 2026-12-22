@@ -121,7 +121,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -229,7 +229,7 @@ test("exports a useful local AI decision guide and links it to the service", asy
 });
 
 test("keeps the copy free of em dashes and en dashes", async () => {
-  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation(), await readPrivateAI(), await readPrivateAIEnglish(), await readComplaintAIArticle(), ...await readIntegrations(), ...await readPlatformGuides()];
+  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation(), await readPrivateAI(), await readPrivateAIEnglish(), await readComplaintAIArticle(), ...await readIntegrations(), ...await readPlatformGuides(), ...await readRoutes("wtyczka", "en/plugin")];
   const bodyOf = (page) => page.slice(page.indexOf("<body"));
 
   for (const page of pages) {
@@ -455,4 +455,17 @@ test("links the integrations offer, its guide and the home page in both language
       await access(new URL(new URL(image).pathname.slice(1), root));
     }
   }
+});
+
+test("publishes the offer the MCP server quotes and the plugin pages the directories ask for", async () => {
+  const offer = JSON.parse(await readFile(new URL("offer.json", root), "utf8"));
+  assert.deepEqual(offer, JSON.parse(JSON.stringify(packages)));
+  for (const locale of ["pl", "en"]) assert.deepEqual(offer[locale].map(({ id }) => id), ["audit", "launch", "full", "care"]);
+  const llms = await readFile(new URL("llms.txt", root), "utf8");
+  for (const page of await readRoutes("wtyczka", "en/plugin")) {
+    for (const id of ["terms", "support", "data"]) assert.ok(page.includes(`id="${id}"`), id);
+    assert.ok(page.includes("https://mcp.onegoodengineer.pl/mcp"));
+  }
+  assert.ok(llms.includes("https://mcp.onegoodengineer.pl/mcp"));
+  for (const page of await readPrivacyPages()) assert.ok(page.includes("mcp.onegoodengineer.pl") && page.includes("Cloudflare"));
 });

@@ -17,7 +17,7 @@ const copy = {
     langLabel: "EN",
     footer: "Strony · sklepy · stała opieka · Kraków",
     title: "Polityka prywatności",
-    updated: "Ostatnia aktualizacja: 14 września 2026",
+    updated: "Ostatnia aktualizacja: 22 grudnia 2026",
     intro:
       "Ta strona zbiera dwie rzeczy: to, co sam wpiszesz w formularzu, i statystyki odwiedzin. Poniżej jest dokładnie, co, po co i jak długo.",
     sections: [
@@ -34,6 +34,13 @@ const copy = {
           "Formularz przyjmuje imię, nazwę firmy, e-mail lub telefon i wybrany pakiet, a formularz integracji także adres produktu i przykładowe pytanie klienta. Wysyłka idzie przez Formspree, a treść trafia na moją skrzynkę.",
           "Podstawa prawna: art. 6 ust. 1 lit. b RODO, czyli działania przed zawarciem umowy na Twoje żądanie. Przechowuję zapytanie 24 miesiące od ostatniej wiadomości, żeby pamiętać kontekst rozmowy, chyba że wcześniej poprosisz o usunięcie.",
           "Formularz zapisuje też adres podstrony wraz ze znacznikami kampanii z linku, którym trafiłeś na stronę. Nie zapisuje niczego więcej z adresu.",
+        ],
+      },
+      {
+        h: "Wtyczka i serwer MCP",
+        p: [
+          "Serwer mcp.onegoodengineer.pl odpowiada asystentom AI bez logowania. Nie zapisuję pytań, sprawdzanych adresów ani wyników. Adres IP służy do limitu zapytań i nie trafia do żadnej mojej bazy. Podstawa prawna: art. 6 ust. 1 lit. f RODO, ochrona serwera przed nadużyciem.",
+          "Przy sprawdzaniu serwera MCP mój serwer łączy się z podanym adresem i pobiera listę narzędzi. Przygotowanie zapytania zwraca tylko link do formularza. Nic nie jest wysyłane, dopóki sam go nie wyślesz.",
         ],
       },
       {
@@ -56,6 +63,7 @@ const copy = {
         h: "Komu dane są przekazywane",
         items: [
           ["PostHog", "Statystyki. Region Unii Europejskiej, dane nie wychodzą poza UE."],
+          ["Cloudflare", "Hosting serwera MCP. Przetwarza adres IP klienta, który się z nim łączy."],
           ["Formspree", "Obsługa formularza. Spółka w USA, przekazanie na standardowych klauzulach umownych."],
           ["GitHub Pages", "Hosting strony. W logach serwera zapisuje się Twój adres IP, po stronie GitHuba, poza moim dostępem."],
           ["OVH, Resend i Google", "Poczta, którą prowadzę korespondencję po Twoim zapytaniu."],
@@ -82,7 +90,7 @@ const copy = {
     langLabel: "PL",
     footer: "Websites · online shops · ongoing support · Kraków",
     title: "Privacy policy",
-    updated: "Last updated: 14 September 2026",
+    updated: "Last updated: 22 December 2026",
     intro:
       "This site collects two things: what you type into the form, and visit statistics. Below is exactly what, why and for how long.",
     sections: [
@@ -99,6 +107,13 @@ const copy = {
           "The form takes your name, company, email or phone, and the package you picked. The integrations form also takes the product address and a sample customer question. It is delivered through Formspree and lands in my mailbox.",
           "Legal basis: GDPR art. 6(1)(b), steps taken at your request before a contract. I keep an enquiry for 24 months after the last message so the context of our conversation survives, unless you ask me to delete it sooner.",
           "The form also records the page address together with the campaign tags of the link you arrived through. Nothing else from the address is stored.",
+        ],
+      },
+      {
+        h: "Plugin and MCP server",
+        p: [
+          "The server at mcp.onegoodengineer.pl answers AI assistants without sign-in. I do not store questions, checked addresses or results. The IP address is used for rate limiting and does not enter any database of mine. Legal basis: GDPR art. 6(1)(f), protecting the server from abuse.",
+          "When checking an MCP server, my server connects to the address you give and reads its tool list. Preparing an enquiry only returns a link to the form. Nothing is sent until you submit it yourself.",
         ],
       },
       {
@@ -121,6 +136,7 @@ const copy = {
         h: "Who the data is shared with",
         items: [
           ["PostHog", "Statistics. European Union region, the data does not leave the EU."],
+          ["Cloudflare", "Hosting of the MCP server. Processes the IP address of the client that connects to it."],
           ["Formspree", "Form delivery. A US company, transfer under standard contractual clauses."],
           ["GitHub Pages", "Site hosting. Your IP address appears in server logs held by GitHub, outside my access."],
           ["OVH, Resend and Google", "The mail I use to reply to your enquiry."],

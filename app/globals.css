@@ -830,3 +830,4 @@ a { color: inherit; text-decoration: none; }
   .howto-article article { padding: 56px 0 76px; }
   .howto-article dl div { grid-template-columns: 1fr; gap: 4px; }
 }
+.howto-article .plugin-code { margin-top: 30px; }

@@ -19,6 +19,10 @@ Directory approval is the platform's decision and no traffic figure is promised.
 
 [How to get your product into ChatGPT, Claude and Gemini](https://onegoodengineer.pl/en/blog/product-in-chatgpt-claude-gemini/) ([po polsku](https://onegoodengineer.pl/blog/produkt-w-chatgpt-claude-gemini/)) compares submission requirements, suggestion rules and rejection reasons, with primary sources.
 
+## Use this studio from an AI assistant
+
+MCP server, no sign-in: https://mcp.onegoodengineer.pl/mcp (Streamable HTTP). It checks an MCP server against the published Claude and ChatGPT directory rules, lists those rules with sources, returns this studio's services and prices, and prepares an enquiry link that the user submits. [Install and terms](https://onegoodengineer.pl/en/plugin/), [po polsku](https://onegoodengineer.pl/wtyczka/).
+
 ## Prywatne AI i asystenci wiedzy dla firm
 
 [Polska oferta prywatnego AI](https://onegoodengineer.pl/prywatne-ai/) i [English version](https://onegoodengineer.pl/en/private-ai/) obejmują audyt danych i procesu, PoC asystenta wiedzy, integracje z pracą firmy oraz ewaluacje i opiekę. Rozwiązanie może działać lokalnie albo w europejskiej chmurze, zależnie od wymagań i kosztu. Odpowiedzi powinny wskazywać źródła, respektować uprawnienia, a krytyczne działania wymagają akceptacji człowieka.

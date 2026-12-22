@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
+import { packages } from "../app/integracje-chatgpt-claude/packages.ts";
 import { SITE } from "../app/site.ts";
 const root = new URL("../dist/client/", import.meta.url).pathname;
 const sharedSources = ["app/SiteChrome.tsx", "app/layout.tsx", "app/globals.css"];
@@ -22,6 +23,8 @@ const routeSources = {
   "en/chatgpt-claude-integrations": ["app/en/chatgpt-claude-integrations", "app/integracje-chatgpt-claude"],
   "blog/produkt-w-chatgpt-claude-gemini": ["app/blog/produkt-w-chatgpt-claude-gemini", "app/blog/PlatformGuide.tsx"],
   "en/blog/product-in-chatgpt-claude-gemini": ["app/en/blog/product-in-chatgpt-claude-gemini", "app/blog/PlatformGuide.tsx"],
+  wtyczka: ["app/wtyczka"],
+  "en/plugin": ["app/en/plugin", "app/wtyczka"],
   prywatnosc: ["app/prywatnosc", "app/PrivacyPage.tsx", "app/analytics"],
   "en/privacy": ["app/en/privacy", "app/PrivacyPage.tsx", "app/analytics"],
 };
@@ -73,4 +76,6 @@ for (const [route, destination] of Object.entries(redirects)) {
     `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${url}"><link rel="canonical" href="${url}"><meta name="robots" content="noindex"><title>Przekierowanie</title></head><body><p>Przejdź do <a href="${url}">${url}</a>.</p></body></html>`,
   );
 }
+// The studio's MCP server reads its prices from here.
+await writeFile(join(root, "offer.json"), JSON.stringify(packages));
 await writeFile(join(root, ".nojekyll"), "");

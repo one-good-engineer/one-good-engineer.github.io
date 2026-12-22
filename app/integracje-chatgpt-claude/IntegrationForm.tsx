@@ -1,10 +1,10 @@
 "use client";
 
-import {FormEvent, useRef, useState} from "react";
+import {FormEvent, useEffect, useRef, useState} from "react";
 import FormDone from "../lead/FormDone";
 import {LEAD_ENDPOINT, sourceOf, submitLead} from "../lead/formspree.ts";
 import {email, type Locale} from "../SiteChrome";
-import {buildIntegrationPayload} from "./integration-payload.ts";
+import {buildIntegrationPayload, prefillFromHash} from "./integration-payload.ts";
 import {packages} from "./packages.ts";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -18,6 +18,21 @@ export default function IntegrationForm({locale}: {locale: Locale}) {
   const t = copy[locale];
   const [status, setStatus] = useState<Status>("idle");
   const inFlight = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    const form = formRef.current;
+    const prefill = prefillFromHash(window.location.hash);
+    if (!form || !prefill) return;
+    const set = (name: string, value: string) => {
+      const field = form.elements.namedItem(name);
+      if (value && (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement)) field.value = value;
+    };
+    set("product", prefill.product);
+    set("question", prefill.question);
+    set("package", packages[locale].find(({id}) => id === prefill.package)?.name ?? "");
+    form.scrollIntoView({block: "start"});
+  }, [locale]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,7 +57,7 @@ export default function IntegrationForm({locale}: {locale: Locale}) {
   };
 
   return (
-    <form className="lead-form" action={LEAD_ENDPOINT} method="POST" onSubmit={handleSubmit} onChange={() => {if (!inFlight.current) setStatus("idle");}} aria-busy={status === "sending"}>
+    <form ref={formRef} className="lead-form" action={LEAD_ENDPOINT} method="POST" onSubmit={handleSubmit} onChange={() => {if (!inFlight.current) setStatus("idle");}} aria-busy={status === "sending"}>
       {status === "sent" ? <FormDone title={t.sentTitle} again={{label: t.again, onClick: () => setStatus("idle")}}>{t.sent}</FormDone> : (
         <fieldset className="lead-fields" disabled={status === "sending"}>
           <div className="form-grid">
