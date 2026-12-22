@@ -8,8 +8,6 @@ const copy = {
       ["Services", "#services"],
       ["Work", "#work"],
       ["Method", "#method"],
-      ["About", "#studio"],
-      ["Pricing", "#billing"],
       ["Websites", "/en/websites/"],
       ["Private AI", "/en/private-ai/"],
       ["ChatGPT & Claude", packageUrl.en],

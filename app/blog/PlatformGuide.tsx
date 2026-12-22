@@ -54,9 +54,9 @@ const copy: Record<Locale, Copy> = {
         <p>Własny serwer MCP każdy może dodać ręcznie, ale dokumentacja Anthropic mówi wprost: {link(claudeSuggested, "konektory spoza katalogu nigdy nie są podpowiadane")}. Te z katalogu mogą być, gdy pasują do zadania użytkownika. Osobnego zapisu nie ma.</p>
         <p>Do {link(claudeSubmission, "zgłoszenia")} przygotuj:</p>
         <ul><li>tytuł i oznaczenie odczytu albo zapisu przy każdym narzędziu,</li><li>OAuth 2.0, jeśli serwer wymaga logowania,</li><li>politykę prywatności, dokumentację i kontakt do wsparcia,</li><li>{link(claudePolicy, "konto testowe z danymi i co najmniej trzy przykłady użycia")}.</li></ul>
-        <p>Skille zgłasza się w paczce jako {link(claudePlugins, "wtyczkę")}, z publicznego repozytorium na GitHubie. Zdalny serwer MCP zgłaszasz wtedy osobno.</p>
+        <p>Skille zgłasza się w paczce jako {link(claudePlugins, "wtyczkę")}, z repozytorium na GitHubie, które przed publikacją musi być publiczne. Zdalny serwer MCP zgłaszasz wtedy osobno.</p>
         <h3>ChatGPT</h3>
-        <p>OpenAI mówi dziś o wtyczkach. Wtyczka może zawierać {link(openaiSubmission, "połączenia MCP, skille albo oba te elementy")}, a interfejs jest opcjonalny. Potrzebujesz:</p>
+        <p>W ChatGPT zgłaszasz wtyczkę. Wtyczka może zawierać {link(openaiSubmission, "połączenia MCP, skille albo oba te elementy")}, a interfejs jest opcjonalny. Potrzebujesz:</p>
         <ul><li>zweryfikowanej tożsamości osoby lub firmy oraz domeny,</li><li>pięciu testów pozytywnych i trzech negatywnych,</li><li>nagrania pokazującego działanie,</li><li>polityki prywatności i {link(openaiGuidelines, "konta demo z przykładowymi danymi")}.</li></ul>
         <p>Wtyczki o dużej użyteczności i zadowoleniu użytkowników {link(openaiGuidelines, "mogą dostać lepszą ekspozycję")}, w tym proaktywne podpowiedzi. OpenAI nie podaje progu.</p>
         <h3>Gemini</h3>
@@ -67,12 +67,12 @@ const copy: Record<Locale, Copy> = {
       </>},
       {id: "odrzucenia", nav: "Odrzucenia", title: "Za co odrzucają zgłoszenia", body: <>
         <p>Anthropic opisuje {link(claudeReview, "kryteria przeglądu")} na podstawie najczęstszych powodów odrzucenia. Wśród nich są:</p>
-        <ul><li>brak pełnej polityki prywatności, za co zgłoszenie odpada od razu,</li><li>jedno narzędzie do wszystkiego, które miesza bezpieczny odczyt z zapisem,</li><li>błędy typu „Internal Server Error” bez wyjaśnienia, co poprawić,</li><li>opisy narzędzi, które reklamują produkt albo każą wywołać inne narzędzie.</li></ul>
-        <p>OpenAI {link(openaiGuidelines, "zabrania sprzedaży subskrypcji i treści cyfrowych")} we wtyczce, a także pokazywania planów i zachęcania do ich zmiany. Transakcje dotyczą tylko towarów fizycznych. Jeśli zarabiasz na SaaS, wtyczka obsługuje klienta, a plan kupuje się na Twojej stronie.</p>
+        <ul><li>jedno narzędzie do wszystkiego, które miesza bezpieczny odczyt z zapisem,</li><li>błędy typu „Internal Server Error” bez wyjaśnienia, co poprawić,</li><li>opisy narzędzi, które reklamują produkt albo każą wywołać narzędzie, o które użytkownik nie prosił.</li></ul>
+        <p>OpenAI {link(openaiGuidelines, "zabrania sprzedaży subskrypcji i treści cyfrowych")} we wtyczce, a także pokazywania planów i zachęcania do ich zmiany. Transakcje dotyczą tylko towarów fizycznych. Jeśli zarabiasz na SaaS, wtyczka obsługuje klienta, który ma już konto. Nie może prowadzić go linkiem do zakupu planu.</p>
       </>},
       {id: "praktyka", nav: "Praktyka", title: "Co robię na własnym produkcie", body: <>
         <p>Agent Rynku ma publiczny serwer MCP z danymi warszawskiej giełdy. 22 grudnia 2026 zwracał 92 narzędzia, z czego sześć działało bez logowania. Cztery decyzje przydadzą się w innych produktach.</p>
-        <p><strong>Część danych jest dostępna od razu.</strong> Agent dostaje pierwszą odpowiedź bez zakładania konta. Logowanie pojawia się przy portfelu i alertach.</p>
+        <p><strong>Część danych jest dostępna od razu.</strong> Agent dostaje pierwszą odpowiedź bez zakładania konta. Pozostałe narzędzia, od prognoz po portfel, wymagają logowania.</p>
         <p><strong>Opis narzędzia zaczyna się od sytuacji użytkownika.</strong> Model wybiera narzędzie na podstawie opisu, więc nazwa funkcji to za mało:</p>
         <pre><code>{toolDescription}</code></pre>
         <p><strong>Każda odpowiedź niesie link, który da się zmierzyć.</strong> Parametry mówią, z jakiego klienta i narzędzia przyszło wejście:</p>
@@ -107,9 +107,9 @@ const copy: Record<Locale, Copy> = {
         <p>Anyone can add their own MCP server by hand, but Anthropic&apos;s documentation is explicit: {link(claudeSuggested, "connectors outside the directory are never suggested")}. Directory ones can be, when they fit the user&apos;s task. There is no separate opt-in.</p>
         <p>For the {link(claudeSubmission, "submission")}, prepare:</p>
         <ul><li>a title and a read or write annotation on every tool,</li><li>OAuth 2.0 if the server requires sign-in,</li><li>a privacy policy, documentation and a support contact,</li><li>{link(claudePolicy, "a test account with data and at least three usage examples")}.</li></ul>
-        <p>Skills are submitted in a bundle as a {link(claudePlugins, "plugin")}, from a public GitHub repository. A remote MCP server is then submitted separately.</p>
+        <p>Skills are submitted in a bundle as a {link(claudePlugins, "plugin")}, from a GitHub repository that must be public before the listing goes live. A remote MCP server is then submitted separately.</p>
         <h3>ChatGPT</h3>
-        <p>OpenAI now calls them plugins. A plugin can include {link(openaiSubmission, "MCP connections, skills, or both")}, and the interface is optional. You need:</p>
+        <p>In ChatGPT you submit a plugin. It can include {link(openaiSubmission, "MCP connections, skills, or both")}, and the interface is optional. You need:</p>
         <ul><li>a verified individual or business identity, and a verified domain,</li><li>five positive and three negative test cases,</li><li>a video walkthrough,</li><li>a privacy policy and {link(openaiGuidelines, "a demo account with sample data")}.</li></ul>
         <p>Plugins with strong utility and user satisfaction {link(openaiGuidelines, "may be eligible for better distribution")}, including proactive suggestions. OpenAI does not state a threshold.</p>
         <h3>Gemini</h3>
@@ -120,12 +120,12 @@ const copy: Record<Locale, Copy> = {
       </>},
       {id: "rejections", nav: "Rejections", title: "What gets a submission rejected", body: <>
         <p>Anthropic organises its {link(claudeReview, "review criteria")} around the most common rejection reasons. They include:</p>
-        <ul><li>a missing or incomplete privacy policy, which means immediate rejection,</li><li>one catch-all tool that mixes safe reads with writes,</li><li>errors such as &quot;Internal Server Error&quot; that do not say what to fix,</li><li>tool descriptions that promote a product or tell the model to call another tool.</li></ul>
-        <p>OpenAI {link(openaiGuidelines, "prohibits selling subscriptions and digital content")} inside a plugin, as well as displaying plans and promoting upgrades. Commerce is limited to physical goods. If you earn from SaaS, the plugin serves the customer and the plan is bought on your site.</p>
+        <ul><li>one catch-all tool that mixes safe reads with writes,</li><li>errors such as &quot;Internal Server Error&quot; that do not say what to fix,</li><li>tool descriptions that promote a product or tell the model to call tools the user did not ask for.</li></ul>
+        <p>OpenAI {link(openaiGuidelines, "prohibits selling subscriptions and digital content")} inside a plugin, as well as displaying plans and promoting upgrades. Commerce is limited to physical goods. If you earn from SaaS, the plugin serves a customer who already has an account. It cannot link them to a plan checkout.</p>
       </>},
       {id: "practice", nav: "In practice", title: "What I do on my own product", body: <>
         <p>Agent Rynku has a public MCP server with Warsaw Stock Exchange data. On 22 December 2026 it returned 92 tools, six of which worked without signing in. Four decisions carry over to other products.</p>
-        <p><strong>Some data is available straight away.</strong> The agent gets a first answer without creating an account. Sign-in appears with the portfolio and alerts.</p>
+        <p><strong>Some data is available straight away.</strong> The agent gets a first answer without creating an account. The remaining tools, from forecasts to the portfolio, require sign-in.</p>
         <p><strong>A tool description starts from the user&apos;s situation.</strong> The model picks a tool by its description, so a function name is not enough:</p>
         <pre><code>{toolDescription}</code></pre>
         <p><strong>Every answer carries a link that can be measured.</strong> The parameters say which client and tool a visit came from:</p>

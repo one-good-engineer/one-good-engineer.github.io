@@ -415,7 +415,9 @@ test("prints one set of integration prices on the page, in its structured data a
   for (const [index, locale] of ["pl", "en"].entries()) {
     const schema = JSON.parse(pages[index].match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     const service = schema["@graph"].find((node) => node["@type"] === "Service");
-    assert.deepEqual(service.offers.map((offer) => offer.priceSpecification.minPrice), packages[locale].map((item) => item.amount));
+    assert.deepEqual(service.offers.map((offer) => offer.priceSpecification.price), packages[locale].map((item) => item.startsFrom ? undefined : item.amount));
+    assert.deepEqual(service.offers.map((offer) => offer.priceSpecification.minPrice), packages[locale].map((item) => item.startsFrom ? item.amount : undefined));
+    assert.deepEqual(service.offers.map((offer) => offer.priceSpecification.unitCode), [undefined, undefined, undefined, "MON"]);
     for (const { amount, price } of packages[locale]) {
       assert.equal(Number(price.replace(/\D/g, "")), amount);
       assert.ok(pages[index].includes(price), price);
@@ -430,7 +432,8 @@ test("prints one set of integration prices on the page, in its structured data a
 
 test("keeps all three demo answers in the HTML and labels what is illustration and what is real", async () => {
   const [polish, english] = await readIntegrations();
-  for (const page of [polish, english]) for (const index of [0, 1, 2]) assert.ok(page.includes(`chat-answer-${index}`));
+  for (const phrase of ["Nie mam dostępu do bieżących notowań", "Zysk netto w trzecim kwartale wyniósł 109 mln zł", "Karta CD Projekt z serwera Agent Rynku"]) assert.ok(polish.includes(phrase), phrase);
+  for (const phrase of ["I do not have access to live quotes", "Net profit in the third quarter was PLN 109 million", "CD Projekt card from the Agent Rynku server"]) assert.ok(english.includes(phrase), phrase);
   assert.match(polish, /Rozmowa jest ilustracją\. Karta i liczby są prawdziwe/);
   assert.match(english, /The conversation is an illustration\. The card and the figures are real/);
   await access(new URL("integrations/mcp-app-card.webp", root));
@@ -440,7 +443,8 @@ test("links the integrations offer, its guide and the home page in both language
   const [offers, guides, homes] = await Promise.all([readIntegrations(), readPlatformGuides(), readPages()]);
   for (const [index, locale] of ["pl", "en"].entries()) {
     const other = locale === "pl" ? "en" : "pl";
-    assert.ok(homes[index].includes(`href="${packageUrl[locale]}"`));
+    const signature = homes[index].slice(homes[index].indexOf("signature-copy"), homes[index].indexOf("signature-steps"));
+    assert.ok(signature.includes(`href="${packageUrl[locale]}"`));
     assert.ok(guides[index].includes(`href="${packageUrl[locale]}#${locale === "pl" ? "kontakt" : "contact"}"`));
     assert.ok(offers[index].includes(`id="${locale === "pl" ? "kontakt" : "contact"}"`));
     assert.ok(offers[index].includes(`rel="alternate" hrefLang="${other}" href="${SITE}${packageUrl[other]}"`));

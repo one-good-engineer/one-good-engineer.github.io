@@ -35,7 +35,7 @@ const copy = {
     marketTitle: "Mały kanał, który szybko rośnie.",
     market: [["1,18%", "ruchu na stronach pochodziło w listopadzie 2026 z platform AI, o 263% więcej niż rok wcześniej. Próba: 101 574 witryny.", "SE Ranking", "https://seranking.com/blog/ai-traffic-research-study/"], ["94 z 181", "narzędzi dla programistów w moim zestawieniu ma już odpowiadający serwer MCP. Pomiar z 22 grudnia 2026.", "Let Agents In", "https://letagentsin.com/report"]],
     limitsTitle: "Czego nie obiecuję.",
-    limits: [["Akceptacji w katalogu", "Decyduje platforma. Poprawki po uwagach recenzenta są w cenie zgłoszenia."], ["Konkretnego ruchu", "Mierzę wywołania i wejścia z rozmów. Prognozy bez danych nie podam."], ["Sprzedaży subskrypcji w ChatGPT", "OpenAI jej zabrania. Wtyczka może obsłużyć klienta, a zakup planu odbywa się u Ciebie."], ["Sensu w każdej firmie", "Jeśli nie masz danych ani akcji, po które warto wracać, lepsza będzie dobra strona. Powiem to po audycie."]] as readonly Pair[],
+    limits: [["Akceptacji w katalogu", "Decyduje platforma. Poprawki po uwagach recenzenta są w cenie pakietów Start i Pełna integracja."], ["Konkretnego ruchu", "Mierzę wywołania i wejścia z rozmów. Prognozy bez danych nie podam."], ["Sprzedaży subskrypcji w ChatGPT", "OpenAI jej zabrania. Wtyczka obsługuje klienta, a plan kupuje on wcześniej u Ciebie."], ["Sensu w każdej firmie", "Jeśli nie masz danych ani akcji, po które warto wracać, lepsza będzie dobra strona. Powiem to po audycie."]] as readonly Pair[],
     faqTitle: "Pytania przed startem.",
     faq: [
       ["Czym jest serwer MCP?", "To interfejs, przez który asystent AI wywołuje funkcje Twojego produktu: szuka, sprawdza dostępność, pobiera dane albo zapisuje. MCP jest otwartym standardem, więc ten sam serwer działa w ChatGPT, Claude i innych klientach."],
@@ -69,7 +69,7 @@ const copy = {
     marketTitle: "A small channel that is growing fast.",
     market: [["1.18%", "of website traffic came from AI platforms in November 2026, up 263% in a year. Sample: 101,574 websites.", "SE Ranking", "https://seranking.com/blog/ai-traffic-research-study/"], ["94 of 181", "developer tools in my corpus already have an MCP server that responds. Measured on 22 December 2026.", "Let Agents In", "https://letagentsin.com/report"]],
     limitsTitle: "What I do not promise.",
-    limits: [["Directory approval", "The platform decides. Fixes after reviewer comments are included in the submission price."], ["A traffic figure", "I measure calls and visits from conversations. I will not give a forecast without data."], ["Selling subscriptions inside ChatGPT", "OpenAI prohibits it. The plugin can serve the customer, and the plan is bought on your site."], ["That every company needs this", "If you have no data or actions worth coming back for, a good website is the better buy. I will say so after the audit."]] as readonly Pair[],
+    limits: [["Directory approval", "The platform decides. Fixes after reviewer comments are included in Launch and Full integration."], ["A traffic figure", "I measure calls and visits from conversations. I will not give a forecast without data."], ["Selling subscriptions inside ChatGPT", "OpenAI prohibits it. The plugin serves the customer, who buys the plan on your site beforehand."], ["That every company needs this", "If you have no data or actions worth coming back for, a good website is the better buy. I will say so after the audit."]] as readonly Pair[],
     faqTitle: "Questions before we start.",
     faq: [
       ["What is an MCP server?", "An interface through which an AI assistant calls functions of your product: search, check availability, fetch data or save something. MCP is an open standard, so the same server works in ChatGPT, Claude and other clients."],
@@ -99,7 +99,13 @@ const schema = (locale: Locale) => {
         "@type": "Service", "@id": `${url}#service`, name: c.serviceName, description: c.serviceDescription, url,
         serviceType: ["MCP server development", "ChatGPT plugin development", "Claude connector development", "MCP Apps"],
         provider: {"@type": "ProfessionalService", name: `${brand} & Co.`, url: SITE, email, address: {"@type": "PostalAddress", addressLocality: "Kraków", addressCountry: "PL"}},
-        offers: packages[locale].map(({name, amount, body}) => ({"@type": "Offer", name, description: body, priceSpecification: {"@type": "PriceSpecification", minPrice: amount, priceCurrency: currency[locale], valueAddedTaxIncluded: false}})),
+        offers: packages[locale].map(({name, amount, startsFrom, monthly, body}) => ({
+          "@type": "Offer", name, description: body,
+          priceSpecification: {
+            "@type": monthly ? "UnitPriceSpecification" : "PriceSpecification", [startsFrom ? "minPrice" : "price"]: amount,
+            priceCurrency: currency[locale], valueAddedTaxIncluded: false, ...(monthly ? {unitCode: "MON"} : {}),
+          },
+        })),
       },
       {"@type": "FAQPage", "@id": `${url}#faq`, mainEntity: c.faq.map(([name, text]) => ({"@type": "Question", name, acceptedAnswer: {"@type": "Answer", text}}))},
     ],
