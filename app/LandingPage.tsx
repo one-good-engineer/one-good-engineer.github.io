@@ -1,4 +1,5 @@
 import { email, facebook, signature, brand, TopBar, Footer, type Locale } from "./SiteChrome";
+import { packageUrl } from "./integracje-chatgpt-claude/packages.ts";
 import { SITE } from "./site";
 
 const copy = {
@@ -11,6 +12,7 @@ const copy = {
       ["Pricing", "#billing"],
       ["Websites", "/en/websites/"],
       ["Private AI", "/en/private-ai/"],
+      ["ChatGPT & Claude", packageUrl.en],
     ],
     langHref: "/",
     langLabel: "PL",
@@ -78,7 +80,7 @@ const copy = {
     signatureBody:
       "I take an existing SaaS or API and get it to the state where an agent can find it, understand it and use it. The sprint covers interface design, the MCP implementation, authentication, integration tests, machine-readable documentation and a readiness audit you can re-run yourself afterwards.",
     signatureItems: ["Architecture", "Working implementation", "Agent test harness", "Launch plan"],
-    signatureCta: "Ask about the sprint",
+    signatureCta: "See scopes and prices",
     workKicker: "Live products",
     workTitle: "Four products, one engineer, all of them public.",
     workIntro:
@@ -177,6 +179,7 @@ const copy = {
       ["Strony i sklepy", "/strony/"],
       ["Automatyzacje", "/automatyzacje/"],
       ["Prywatne AI", "/prywatne-ai/"],
+      ["ChatGPT i Claude", packageUrl.pl],
     ],
     langHref: "/en/",
     langLabel: "EN",
@@ -244,7 +247,7 @@ const copy = {
     signatureBody:
       "Biorę istniejący SaaS albo API i doprowadzam je do stanu, w którym agent potrafi je znaleźć, zrozumieć i użyć. Sprint obejmuje projekt interfejsu, wdrożenie MCP, uwierzytelnianie, testy integracyjne, dokumentację czytelną dla maszyn i audyt gotowości, który potem możesz powtórzyć sam.",
     signatureItems: ["Architektura", "Działające wdrożenie", "Harness testowy dla agentów", "Plan uruchomienia"],
-    signatureCta: "Zapytaj o sprint",
+    signatureCta: "Zobacz zakresy i ceny",
     workKicker: "Produkty na żywo",
     workTitle: "Cztery produkty, jeden inżynier, wszystkie publiczne.",
     workIntro:
@@ -445,7 +448,7 @@ export default function LandingPage({ locale }: { locale: Locale }) {
               <p className="kicker">{c.signatureLabel}</p>
               <h3>{c.signatureTitle}</h3>
               <p>{c.signatureBody}</p>
-              <a href={`mailto:${email}?subject=Agent-Ready%20Product%20Sprint`}>{c.signatureCta}<span>↗</span></a>
+              <a href={packageUrl[locale]}>{c.signatureCta}<span>↗</span></a>
             </div>
             <ol className="signature-steps">
               {c.signatureItems.map((item, i) => <li key={item}><span>0{i + 1}</span>{item}</li>)}

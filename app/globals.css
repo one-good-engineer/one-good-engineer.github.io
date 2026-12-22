@@ -703,3 +703,127 @@ a { color: inherit; text-decoration: none; }
   .measure-grid article:last-child { border-bottom: 0; }
   .measure-grid span { margin-top: 18px; }
 }
+
+/* ChatGPT and Claude integrations offer, plus its guide. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.integrations-hero { display: grid; grid-template-columns: 1fr minmax(0,500px); gap: 6vw; align-items: center; padding-top: 76px; padding-bottom: 84px; border-bottom: 1px solid var(--line); }
+.integrations .integrations-hero h1 { max-width: 13ch; margin: 0; font-size: clamp(2.7rem,4.9vw,4.9rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 590; text-wrap: balance; }
+.integrations .automation-hero-sub { max-width: 36ch; font-size: clamp(1.15rem,1.5vw,1.4rem); }
+.chat-demo { margin: 0; }
+.chat-demo fieldset { display: grid; grid-template-columns: repeat(3,1fr); margin: 0; padding: 0; border: 1px solid var(--line-bright); border-bottom: 0; }
+.chat-demo label { position: relative; display: block; cursor: pointer; }
+.chat-demo label + label { border-left: 1px solid var(--line-bright); }
+.chat-demo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chat-demo label span { display: block; padding: 14px 8px; color: #b4bbb2; font-size: .875rem; text-align: center; transition: background .15s, color .15s; }
+.chat-demo label:hover span { color: var(--paper); }
+.chat-demo input:checked + span { background: var(--acid); color: var(--ink); font-weight: 600; }
+.chat-demo input:focus-visible + span { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.chat-window { min-height: 500px; padding: 24px; border: 1px solid var(--line-bright); background: #111513; }
+.chat-question { width: fit-content; max-width: 86%; margin: 0 0 24px auto; padding: 13px 17px; background: #262c28; font-size: 1rem; line-height: 1.5; }
+.chat-answer { display: none; }
+.chat-demo:has(input[value="0"]:checked) .chat-answer-0, .chat-demo:has(input[value="1"]:checked) .chat-answer-1, .chat-demo:has(input[value="2"]:checked) .chat-answer-2 { display: block; }
+.chat-answer p { margin: 0; font-size: 1.0625rem; line-height: 1.65; }
+.chat-answer code { display: block; margin-bottom: 14px; color: var(--cyan); font: .8125rem var(--font-geist-mono); }
+.chat-answer img { display: block; width: 100%; height: auto; border: 1px solid var(--line-bright); }
+.chat-answer small { display: block; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--acid); font-size: .9375rem; line-height: 1.5; }
+.chat-answer-0 small { color: #ff9b78; }
+.chat-demo figcaption { margin-top: 14px; color: #929891; font-size: .8125rem; line-height: 1.55; }
+
+.integrations-section { padding-top: 110px; padding-bottom: 110px; border-bottom: 1px solid var(--line); }
+.integrations .section-head { gap: 8vw; margin-bottom: 54px; }
+.integrations h2 { margin: 0; max-width: 20ch; font-size: clamp(2.1rem,3.5vw,3.4rem); line-height: 1.1; letter-spacing: -.045em; font-weight: 560; text-wrap: balance; }
+.surface-table { width: 100%; border-collapse: collapse; text-align: left; }
+.surface-table thead th { padding: 0 24px 14px 0; color: #929891; font-size: .875rem; font-weight: 450; }
+.surface-table tbody tr { border-top: 1px solid var(--line-bright); }
+.surface-table tbody th { width: 25%; padding: 26px 24px 26px 0; font-size: 1.4rem; line-height: 1.25; letter-spacing: -.03em; font-weight: 560; vertical-align: top; }
+.surface-table td { width: 37%; padding: 28px 32px 28px 0; color: #b9c0b5; font-size: 1rem; line-height: 1.6; vertical-align: top; }
+
+.integrations-prices { background: var(--paper); color: var(--ink); }
+.integrations-prices .section-head > p { color: #4e534d; }
+.price-list article { display: grid; grid-template-columns: .8fr 1fr 1.15fr; gap: 4vw; padding: 32px 0; border-top: 1px solid rgba(8,9,10,.28); }
+.price-list h3 { margin: 0 0 8px; font-size: 1.7rem; letter-spacing: -.035em; font-weight: 580; }
+.price-list p, .price-list li { margin: 0; color: #3f443e; font-size: 1rem; line-height: 1.6; }
+.price-name strong { color: var(--ink); font-size: 1.15rem; font-weight: 620; }
+.price-list ul { margin: 0; padding-left: 1.1rem; }
+.price-list li + li { margin-top: 6px; }
+
+.integrations-proof { display: grid; grid-template-columns: .85fr minmax(0,1.15fr); gap: 7vw; align-items: center; }
+.integrations-proof > div > p { margin: 26px 0 0; max-width: 52ch; color: #b4bbb2; font-size: 1.0625rem; line-height: 1.7; }
+.proof-terminal { border: 1px solid var(--line-bright); background: #0d100e; }
+.proof-terminal pre, .howto-article pre { margin: 0; padding: 26px; overflow-x: auto; color: #d8ddd4; font: .875rem/1.7 var(--font-geist-mono); }
+.proof-terminal dl { display: grid; grid-template-columns: repeat(3,1fr); margin: 0; border-top: 1px solid var(--line-bright); }
+.proof-terminal dl div { padding: 24px; }
+.proof-terminal dl div + div { border-left: 1px solid var(--line-bright); }
+.proof-terminal dt { color: var(--acid); font-size: 2.6rem; line-height: 1; letter-spacing: -.05em; }
+.proof-terminal dd { margin: 12px 0 0; color: #b4bbb2; font-size: .9375rem; line-height: 1.5; }
+
+.integrations-market { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 5vw; align-items: start; background: #0e1110; }
+.integrations-market p { margin: 0; }
+.integrations-market strong { display: block; margin-bottom: 14px; font-size: clamp(2.2rem,3.4vw,3.3rem); line-height: 1; letter-spacing: -.05em; font-weight: 560; }
+.integrations-market p span { color: #b4bbb2; font-size: 1rem; line-height: 1.65; }
+.integrations-market a, .howto-article section a { color: var(--paper); text-decoration: underline; text-decoration-color: #7d857a; text-underline-offset: .22em; }
+.integrations-market a:hover, .howto-article section a:hover { text-decoration-color: var(--acid); }
+.integrations-limits { display: grid; grid-template-columns: .7fr 1.3fr; gap: 7vw; }
+.integrations-limits dl { margin: 0; }
+.integrations-limits dl div { display: grid; grid-template-columns: 1fr 1.4fr; gap: 32px; padding: 22px 0; border-top: 1px solid var(--line-bright); }
+.integrations-limits dt { font-size: 1.1rem; font-weight: 560; line-height: 1.4; }
+.integrations-limits dd { margin: 0; color: #b4bbb2; font-size: 1rem; line-height: 1.65; }
+.integrations .faq { border-top: 0; }
+.integrations .faq-list dd { color: #b4bbb2; font-size: 1rem; }
+.integrations .consultation-copy h2 { margin: 0 0 24px; }
+
+.howto-article article { max-width: 760px; margin: 0 auto; padding: 88px 0 110px; }
+.howto-article h1 { margin: 0; font-size: clamp(2.6rem,5vw,4.5rem); line-height: 1.03; letter-spacing: -.055em; font-weight: 580; text-wrap: balance; }
+.howto-byline { margin: 24px 0 0; color: #929891; font-size: .9375rem; }
+.howto-lead { margin: 30px 0 0; font-size: 1.35rem; line-height: 1.55; letter-spacing: -.015em; }
+.howto-short { margin: 44px 0 0; padding: 28px 30px; background: var(--paper); color: var(--ink); }
+.howto-short h2 { margin: 0; font-size: 1.15rem; }
+.howto-short ul { margin: 14px 0 0; padding-left: 1.1rem; font-size: 1.0625rem; line-height: 1.6; }
+.howto-short li + li { margin-top: 8px; }
+.howto-article section { padding-top: 72px; }
+.howto-article section h2, .howto-cta h2 { margin: 0 0 24px; font-size: clamp(1.9rem,3vw,2.6rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 570; text-wrap: balance; }
+.howto-article section h3 { margin: 36px 0 12px; font-size: 1.4rem; letter-spacing: -.03em; font-weight: 580; }
+.howto-article section :is(p,li,dd) { color: #c3c9c0; font-size: 1.0938rem; line-height: 1.75; }
+.howto-article section p { margin: 0 0 18px; }
+.howto-article section strong { color: var(--paper); font-weight: 600; }
+.howto-article section :is(ul,ol) { margin: 0 0 22px; padding-left: 1.3rem; }
+.howto-article section ul { list-style: disc; } .howto-article section ol { list-style: decimal; }
+.howto-short ul, .price-list ul { list-style: disc; }
+.howto-article section li { padding: 4px 0; }
+.howto-article section li::marker { color: var(--acid); }
+.howto-article pre { margin: 0 0 26px; border: 1px solid var(--line-bright); background: #0d100e; }
+.howto-article dl { margin: 0; }
+.howto-article dl div { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line-bright); }
+.howto-article dt { font-size: 1.0938rem; font-weight: 600; line-height: 1.75; }
+.howto-article dd { margin: 0; }
+.howto-cta { margin-top: 84px; padding-top: 44px; border-top: 2px solid var(--acid); }
+.howto-article .howto-cta p { margin: 0 0 28px; color: #c3c9c0; font-size: 1.0938rem; line-height: 1.7; }
+
+@media (max-width: 1050px) {
+  .integrations-hero, .integrations-proof, .integrations-limits { grid-template-columns: minmax(0,1fr); gap: 52px; }
+  .chat-demo { max-width: 560px; }
+  .integrations-market { grid-template-columns: 1fr 1fr; }
+  .integrations-market h2 { grid-column: 1 / -1; }
+  .price-list article { grid-template-columns: 1fr 1.3fr; }
+  .price-list ul { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .integrations-hero { padding-top: 56px; padding-bottom: 64px; }
+  .integrations-section { padding-top: 76px; padding-bottom: 76px; }
+  .chat-window { min-height: 0; padding: 16px; }
+  .surface-table thead { display: none; }
+  .surface-table :is(tbody,tr,th,td) { display: block; }
+  .surface-table tbody tr { padding: 24px 0; }
+  .surface-table tbody th { width: auto; padding: 0 0 12px; }
+  .surface-table td { width: auto; padding: 6px 0; }
+  .surface-table td::before { content: attr(data-label); display: block; color: #929891; font-size: .8125rem; }
+  .price-list article, .integrations-market, .integrations-limits dl div { grid-template-columns: 1fr; gap: 16px; }
+  .integrations-market { gap: 40px; }
+  .price-list ul { grid-column: 1; }
+  .proof-terminal dl { grid-template-columns: 1fr; }
+  .proof-terminal dl div { display: grid; grid-template-columns: 70px 1fr; align-items: center; padding: 16px 24px; }
+  .proof-terminal dl div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .proof-terminal dd { margin: 0; }
+  .howto-article article { padding: 56px 0 76px; }
+  .howto-article dl div { grid-template-columns: 1fr; gap: 4px; }
+}

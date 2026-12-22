@@ -31,7 +31,7 @@ const copy = {
       {
         h: "Formularz kontaktowy i brief",
         p: [
-          "Formularz przyjmuje imię, nazwę firmy, e-mail lub telefon i wybrany pakiet. Wysyłka idzie przez Formspree, a treść trafia na moją skrzynkę.",
+          "Formularz przyjmuje imię, nazwę firmy, e-mail lub telefon i wybrany pakiet, a formularz integracji także adres produktu i przykładowe pytanie klienta. Wysyłka idzie przez Formspree, a treść trafia na moją skrzynkę.",
           "Podstawa prawna: art. 6 ust. 1 lit. b RODO, czyli działania przed zawarciem umowy na Twoje żądanie. Przechowuję zapytanie 24 miesiące od ostatniej wiadomości, żeby pamiętać kontekst rozmowy, chyba że wcześniej poprosisz o usunięcie.",
           "Formularz zapisuje też adres podstrony wraz ze znacznikami kampanii z linku, którym trafiłeś na stronę. Nie zapisuje niczego więcej z adresu.",
         ],
@@ -96,7 +96,7 @@ const copy = {
       {
         h: "Contact form and brief",
         p: [
-          "The form takes your name, company, email or phone, and the package you picked. It is delivered through Formspree and lands in my mailbox.",
+          "The form takes your name, company, email or phone, and the package you picked. The integrations form also takes the product address and a sample customer question. It is delivered through Formspree and lands in my mailbox.",
           "Legal basis: GDPR art. 6(1)(b), steps taken at your request before a contract. I keep an enquiry for 24 months after the last message so the context of our conversation survives, unless you ask me to delete it sooner.",
           "The form also records the page address together with the campaign tags of the link you arrived through. Nothing else from the address is stored.",
         ],

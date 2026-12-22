@@ -4,6 +4,7 @@ import test from "node:test";
 
 const root = new URL("../dist/client/", import.meta.url);
 import { SITE } from "../app/site.ts";
+import { currency, packages, packageUrl } from "../app/integracje-chatgpt-claude/packages.ts";
 const readPages = () =>
   Promise.all([
     readFile(new URL("index.html", root), "utf8"),
@@ -19,6 +20,9 @@ const readOfferPages = () =>
     readFile(new URL("en/websites/index.html", root), "utf8"),
     readFile(new URL("strony/index.html", root), "utf8"),
   ]);
+const readRoutes = (...routes) => Promise.all(routes.map((route) => readFile(new URL(`${route}/index.html`, root), "utf8")));
+const readIntegrations = () => readRoutes("integracje-chatgpt-claude", "en/chatgpt-claude-integrations");
+const readPlatformGuides = () => readRoutes("blog/produkt-w-chatgpt-claude-gemini", "en/blog/product-in-chatgpt-claude-gemini");
 const readPrivacyPages = () =>
   Promise.all([
     readFile(new URL("prywatnosc/index.html", root), "utf8"),
@@ -117,7 +121,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -225,7 +229,7 @@ test("exports a useful local AI decision guide and links it to the service", asy
 });
 
 test("keeps the copy free of em dashes and en dashes", async () => {
-  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation(), await readPrivateAI(), await readPrivateAIEnglish(), await readComplaintAIArticle()];
+  const pages = [...(await readPages()), ...(await readOfferPages()), ...(await readPrivacyPages()), await readAutomation(), await readPrivateAI(), await readPrivateAIEnglish(), await readComplaintAIArticle(), ...await readIntegrations(), ...await readPlatformGuides()];
   const bodyOf = (page) => page.slice(page.indexOf("<body"));
 
   for (const page of pages) {
@@ -400,4 +404,51 @@ test("ships the PostHog key and the EU host the policy promises", async () => {
   // real if our own init passes it. That is what this asserts, next to our key.
   assert.equal(withPostHog.length, 1, "the project key ships exactly once");
   assert.match(withPostHog[0], /https:\/\/eu\.i\.posthog\.com/);
+});
+
+test("prints one set of integration prices on the page, in its structured data and in llms.txt", async () => {
+  const pages = await readIntegrations();
+  const llms = await readFile(new URL("llms.txt", root), "utf8");
+  const section = llms.slice(llms.indexOf("## ChatGPT, Claude and Gemini integrations"));
+  const grouped = (amount) => String(amount).replace(/\B(?=(\d{3})+$)/g, " ");
+
+  for (const [index, locale] of ["pl", "en"].entries()) {
+    const schema = JSON.parse(pages[index].match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    const service = schema["@graph"].find((node) => node["@type"] === "Service");
+    assert.deepEqual(service.offers.map((offer) => offer.priceSpecification.minPrice), packages[locale].map((item) => item.amount));
+    for (const { amount, price } of packages[locale]) {
+      assert.equal(Number(price.replace(/\D/g, "")), amount);
+      assert.ok(pages[index].includes(price), price);
+      assert.ok(section.includes(`${grouped(amount)} ${currency[locale]}`), `llms.txt: ${amount} ${currency[locale]}`);
+    }
+    const [audit, launch] = packages[locale];
+    const description = pages[index].match(/<meta name="description" content="([^"]*)"/)[1];
+    const qualifier = pages[index].match(/class="automation-qualifier">([^<]*)</)[1];
+    for (const text of [description, qualifier]) for (const { price } of [audit, launch]) assert.ok(text.includes(price), `${text} lacks ${price}`);
+  }
+});
+
+test("keeps all three demo answers in the HTML and labels what is illustration and what is real", async () => {
+  const [polish, english] = await readIntegrations();
+  for (const page of [polish, english]) for (const index of [0, 1, 2]) assert.ok(page.includes(`chat-answer-${index}`));
+  assert.match(polish, /Rozmowa jest ilustracją\. Karta i liczby są prawdziwe/);
+  assert.match(english, /The conversation is an illustration\. The card and the figures are real/);
+  await access(new URL("integrations/mcp-app-card.webp", root));
+});
+
+test("links the integrations offer, its guide and the home page in both languages", async () => {
+  const [offers, guides, homes] = await Promise.all([readIntegrations(), readPlatformGuides(), readPages()]);
+  for (const [index, locale] of ["pl", "en"].entries()) {
+    const other = locale === "pl" ? "en" : "pl";
+    assert.ok(homes[index].includes(`href="${packageUrl[locale]}"`));
+    assert.ok(guides[index].includes(`href="${packageUrl[locale]}#${locale === "pl" ? "kontakt" : "contact"}"`));
+    assert.ok(offers[index].includes(`id="${locale === "pl" ? "kontakt" : "contact"}"`));
+    assert.ok(offers[index].includes(`rel="alternate" hrefLang="${other}" href="${SITE}${packageUrl[other]}"`));
+    assert.match(guides[index], /"@type":"BlogPosting"/);
+    for (const page of [offers[index], guides[index]]) {
+      const image = page.match(/property="og:image" content="([^"]*)"/)[1];
+      assert.equal(image, `${SITE}/integrations/og-${locale}.png`);
+      await access(new URL(new URL(image).pathname.slice(1), root));
+    }
+  }
 });

@@ -18,6 +18,10 @@ const routeSources = {
   "lokalne-ai-dla-firm": ["app/lokalne-ai-dla-firm"],
   "blog/lokalne-ai-do-reklamacji-na-macu": ["app/blog/lokalne-ai-do-reklamacji-na-macu"],
   "en/private-ai": ["app/en/private-ai", "app/prywatne-ai"],
+  "integracje-chatgpt-claude": ["app/integracje-chatgpt-claude"],
+  "en/chatgpt-claude-integrations": ["app/en/chatgpt-claude-integrations", "app/integracje-chatgpt-claude"],
+  "blog/produkt-w-chatgpt-claude-gemini": ["app/blog/produkt-w-chatgpt-claude-gemini", "app/blog/PlatformGuide.tsx"],
+  "en/blog/product-in-chatgpt-claude-gemini": ["app/en/blog/product-in-chatgpt-claude-gemini", "app/blog/PlatformGuide.tsx"],
   prywatnosc: ["app/prywatnosc", "app/PrivacyPage.tsx", "app/analytics"],
   "en/privacy": ["app/en/privacy", "app/PrivacyPage.tsx", "app/analytics"],
 };

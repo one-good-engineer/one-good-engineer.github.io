@@ -7,6 +7,18 @@ Business details: Krystian Gwizdała Appfront, Kraków, Poland, NIP 8151745185, 
 Languages: Polish at the root, English at [/en/](https://onegoodengineer.pl/en/).
 Contact: kontakt@onegoodengineer.pl
 
+## ChatGPT, Claude and Gemini integrations
+
+[English offer](https://onegoodengineer.pl/en/chatgpt-claude-integrations/) and [Polish offer](https://onegoodengineer.pl/integracje-chatgpt-claude/): MCP servers, ChatGPT plugins, Claude connectors, skills and MCP Apps that let AI assistants use a client's product and send customers back to it. Suited to SaaS, shops, data services and companies with online booking. Net prices:
+- Audit: 690 EUR / 2 900 PLN one-off. Repeated customer questions put to the agents, with a record of who is recommended and why
+- Launch: from 3 500 EUR / 14 900 PLN. MCP server with up to eight read-only tools, tested in ChatGPT and Claude, plus the directory submission package
+- Full integration: from 7 000 EUR / 29 900 PLN. OAuth sign-in, permission scopes, MCP Apps cards and a plugin with a skill
+- Care: 350 EUR / 1 490 PLN per month. Monthly re-tests, fixes after platform changes and a usage report
+
+Directory approval is the platform's decision and no traffic figure is promised. The public reference is the [Agent Rynku MCP server](https://agentrynku.pl/mcp): 92 tools on 22 December 2026, six of them without sign-in, two returning an MCP App card.
+
+[How to get your product into ChatGPT, Claude and Gemini](https://onegoodengineer.pl/en/blog/product-in-chatgpt-claude-gemini/) ([po polsku](https://onegoodengineer.pl/blog/produkt-w-chatgpt-claude-gemini/)) compares submission requirements, suggestion rules and rejection reasons, with primary sources.
+
 ## Prywatne AI i asystenci wiedzy dla firm
 
 [Polska oferta prywatnego AI](https://onegoodengineer.pl/prywatne-ai/) i [English version](https://onegoodengineer.pl/en/private-ai/) obejmują audyt danych i procesu, PoC asystenta wiedzy, integracje z pracą firmy oraz ewaluacje i opiekę. Rozwiązanie może działać lokalnie albo w europejskiej chmurze, zależnie od wymagań i kosztu. Odpowiedzi powinny wskazywać źródła, respektować uprawnienia, a krytyczne działania wymagają akceptacji człowieka.
@@ -48,7 +60,7 @@ Na stronie jest krótka, bezdźwięczna demonstracja lokalnego n8n: formularz, t
 
 ## Signature engagement
 
-Agent-Ready Product Sprint takes an existing SaaS or API to the state where an agent can find it, understand it and use it. It covers interface design, MCP implementation, authentication, integration tests, machine-readable documentation and a readiness audit the client can re-run independently.
+Agent-Ready Product Sprint takes an existing SaaS or API to the state where an agent can find it, understand it and use it. It covers interface design, MCP implementation, authentication, integration tests, machine-readable documentation and a readiness audit the client can re-run independently. Scopes and prices are in the ChatGPT, Claude and Gemini integrations section above.
 
 ## Live products, all public, all built by one engineer
 
