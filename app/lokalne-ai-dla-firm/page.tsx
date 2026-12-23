@@ -5,7 +5,7 @@ import {OG_IMAGE, SITE} from "../site";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Lokalny model AI dla firmy: kiedy wybrać lokalnie, API lub hybrydę",
+  title: {absolute: "Lokalny model AI dla firmy: kiedy wybrać lokalnie, API lub hybrydę"},
   description: "Praktyczne porównanie lokalnego LLM, prywatnej chmury i biznesowego API. Koszt, bezpieczeństwo danych, jakość, sprzęt i sposób wykonania pilota AI w firmie.",
   keywords: ["lokalny AI dla firm", "lokalny LLM", "AI on-premise", "model językowy na własnym serwerze", "prywatne AI", "LLM dla firmy", "lokalne AI czy API"],
   alternates: {canonical: "/lokalne-ai-dla-firm/", languages: {pl: "/lokalne-ai-dla-firm/", "x-default": "/lokalne-ai-dla-firm/"}},

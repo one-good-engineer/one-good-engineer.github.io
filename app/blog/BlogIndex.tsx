@@ -34,7 +34,7 @@ const copy = {
 export function blogMetadata(locale: Locale): Metadata {
   const {title, description} = copy[locale];
   return {
-    title, description,
+    title: {absolute: title}, description,
     alternates: {canonical: blogUrl[locale], languages: {...blogUrl, "x-default": blogUrl.en}},
     openGraph: {title, description, type: "website", locale: locale === "pl" ? "pl_PL" : "en_US", url: blogUrl[locale], images: [OG_IMAGE[locale]]},
     twitter: {card: "summary_large_image", title, description, images: [OG_IMAGE[locale].url]},

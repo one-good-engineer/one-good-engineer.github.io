@@ -467,6 +467,15 @@ test("tags every page with its own language and links the blog index from it", a
   }
 });
 
+test("keeps page titles short enough for a search result", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+  for (const [, path] of sitemap.matchAll(/<loc>https:\/\/[^/]+\/([^<]*)<\/loc>/g)) {
+    const page = await readFile(new URL(`${path}index.html`, root), "utf8");
+    const title = page.match(/<title>([^<]*)<\/title>/)[1];
+    assert.ok(title.length <= 75, `${path}: ${title.length} characters`);
+  }
+});
+
 test("lists every article on its language's blog index", async () => {
   const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
   const [polish, english] = await readRoutes("blog", "en/blog");

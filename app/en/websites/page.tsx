@@ -5,7 +5,7 @@ import { OG_IMAGE } from "../../site";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: "Web design and online shops for businesses | fixed price",
+  title: {absolute: "Web design and online shops for businesses | fixed price"},
   description:
     "Fixed-price websites for businesses in Poland, from 990 PLN with copy, design, SEO, hosting and domain. Three versions in 24 hours, live in 48 hours.",
   keywords: ["web design Poland", "business card website", "company website Poland", "online shop Poland", "fixed price website", "website SEO and hosting", "website maintenance"],

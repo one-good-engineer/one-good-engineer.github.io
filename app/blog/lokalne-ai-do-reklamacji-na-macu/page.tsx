@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 const path = "/blog/lokalne-ai-do-reklamacji-na-macu/";
 
 export const metadata: Metadata = {
-  title: "Lokalne AI do reklamacji: PoC na Macu ze zdjęciami, RAG i kontrolą",
+  title: {absolute: "Lokalne AI do reklamacji: PoC na Macu ze zdjęciami, RAG i kontrolą"},
   description: "Jak zbudowaliśmy lokalny PoC obsługi reklamacji na Macu: zdjęcia, wyszukiwanie procedur RAG, ustrukturyzowany wynik, reguły i akceptacja człowieka.",
   keywords: ["AI do reklamacji", "lokalne AI na Macu", "RAG dla firmy", "lokalny LLM", "automatyzacja reklamacji", "proof of concept AI"],
   alternates: {canonical: path, languages: {pl: path, "x-default": path}},
