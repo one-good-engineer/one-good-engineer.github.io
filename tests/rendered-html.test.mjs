@@ -259,8 +259,8 @@ test("presents the full-service offer and SEO language in both locales", async (
     assert.match(page, /hosting/i);
     assert.match(page, /domain|domen/i);
   }
-  assert.match(english, /A complete website service for businesses in Poland/);
-  assert.match(polish, /Pełna obsługa strony dla firmy/);
+  assert.match(english, /name="description" content="Fixed-price websites for businesses in Poland/);
+  assert.match(polish, /name="description" content="Strona dla firmy ze stałą ceną/);
 });
 
 test("prints the same prices on the offer page, in llms.txt and in the structured data", async () => {
