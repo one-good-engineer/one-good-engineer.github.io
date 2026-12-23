@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Web design and online shops for businesses | fixed price",
   description:
-    "A complete website service for businesses in Poland: static business cards from 990 PLN, strategy, copy, design, SEO, hosting and domain setup. Three website versions in 24 hours, a company site live in 48 hours, fixed price and ongoing support.",
+    "Fixed-price websites for businesses in Poland, from 990 PLN with copy, design, SEO, hosting and domain. Three versions in 24 hours, live in 48 hours.",
   keywords: ["web design Poland", "business card website", "company website Poland", "online shop Poland", "fixed price website", "website SEO and hosting", "website maintenance"],
   alternates: {
     canonical: "/en/websites/",

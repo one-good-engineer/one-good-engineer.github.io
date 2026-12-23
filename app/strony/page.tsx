@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Strony internetowe i sklepy online dla firm | pełna obsługa",
   description:
-    "Pełna obsługa strony dla firmy: wizytówki statyczne od 990 zł, strategia, teksty, design, wdrożenie, SEO, hosting i domena. Trzy gotowe wersje strony w 24 godziny, strona firmowa online w 48 godzin, stała cena i opieka.",
+    "Strona dla firmy ze stałą ceną: wizytówka od 990 zł, teksty, design, SEO, hosting i domena. Trzy wersje w 24 godziny, strona firmowa online w 48 godzin.",
   keywords: ["wizytówka internetowa", "strony internetowe dla firm", "strony internetowe Kraków", "sklepy internetowe", "strona z SEO", "hosting i domena", "opieka nad stroną", "stała cena strony"],
   alternates: {
     canonical: "/strony/",

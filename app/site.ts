@@ -1,4 +1,5 @@
 export const SITE = "https://onegoodengineer.pl";
+export const blogUrl = { pl: "/blog/", en: "/en/blog/" } as const;
 
 // A page-level openGraph replaces the layout's whole object, so each page re-attaches the image.
 const ogImage = (alt: string) => ({ url: "/og.png", width: 1200, height: 630, alt });

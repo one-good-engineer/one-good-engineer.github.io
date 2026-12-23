@@ -799,6 +799,15 @@ a { color: inherit; text-decoration: none; }
 .howto-article dl div { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line-bright); }
 .howto-article dt { font-size: 1.0938rem; font-weight: 600; line-height: 1.75; }
 .howto-article dd { margin: 0; }
+.howto-crumb { margin: 0 0 18px; font-size: .9375rem; }
+.howto-crumb a { color: #929891; }
+.howto-article section h2 a { color: inherit; text-decoration-thickness: 2px; }
+.howto-table { margin: 0 0 26px; overflow-x: auto; }
+.howto-table table { width: 100%; border-collapse: collapse; font-size: 1.0625rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.howto-table :is(th,td) { padding: 14px 18px 14px 0; border-top: 1px solid var(--line-bright); text-align: left; vertical-align: top; }
+.howto-table thead th { border-top: 0; color: #929891; font-size: .9375rem; font-weight: 500; }
+.howto-table tbody th { min-width: 190px; font-weight: 500; }
+.howto-table td { color: #c3c9c0; white-space: nowrap; }
 .howto-cta { margin-top: 84px; padding-top: 44px; border-top: 2px solid var(--acid); }
 .howto-article .howto-cta p { margin: 0 0 28px; color: #c3c9c0; font-size: 1.0938rem; line-height: 1.7; }
 

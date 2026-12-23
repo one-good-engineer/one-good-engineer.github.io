@@ -1,3 +1,5 @@
+import { blogUrl } from "./site";
+
 export type Locale = "en" | "pl";
 
 export const email = "kontakt@onegoodengineer.pl";
@@ -63,7 +65,7 @@ export function Footer({ locale, line }: { locale: Locale; line: string }) {
       <a className="brand" href={locale === "pl" ? "/" : "/en/"}><Mark /><span className="brand-name">{brand}<i>&amp; Co.</i></span></a>
       <p>{line}</p>
       <p className="footer-legal">{legalCompany}<br />{legalAddress}<br />NIP {legalNip} · REGON {legalRegon}</p>
-      <p className="footer-legal"><a href={locale === "pl" ? "/prywatnosc/" : "/en/privacy/"}>{locale === "pl" ? "Polityka prywatności" : "Privacy policy"}</a></p>
+      <p className="footer-legal"><a href={blogUrl[locale]}>Blog</a><br /><a href={locale === "pl" ? "/prywatnosc/" : "/en/privacy/"}>{locale === "pl" ? "Polityka prywatności" : "Privacy policy"}</a></p>
       <p>© {new Date().getFullYear()} {brand} &amp; Co.</p>
     </footer>
   );

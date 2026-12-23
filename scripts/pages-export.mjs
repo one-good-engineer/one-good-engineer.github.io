@@ -2,7 +2,7 @@
 // <route>.html. The sitemap is generated here too, so a new route cannot be forgotten
 // in it, and every entry carries the date of the last commit that touched its sources.
 import { execFileSync } from "node:child_process";
-import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 
 import { packages } from "../app/integracje-chatgpt-claude/packages.ts";
@@ -17,6 +17,10 @@ const routeSources = {
   automatyzacje: ["app/automatyzacje"],
   "prywatne-ai": ["app/prywatne-ai"],
   "lokalne-ai-dla-firm": ["app/lokalne-ai-dla-firm"],
+  blog: ["app/blog"],
+  "en/blog": ["app/en/blog", "app/blog"],
+  "blog/adnotacje-narzedzi-mcp-badanie": ["app/blog/adnotacje-narzedzi-mcp-badanie", "app/blog/SurveyGuide.tsx"],
+  "en/blog/mcp-tool-annotations-survey": ["app/en/blog/mcp-tool-annotations-survey", "app/blog/SurveyGuide.tsx"],
   "blog/lokalne-ai-do-reklamacji-na-macu": ["app/blog/lokalne-ai-do-reklamacji-na-macu"],
   "en/private-ai": ["app/en/private-ai", "app/prywatne-ai"],
   "integracje-chatgpt-claude": ["app/integracje-chatgpt-claude"],
@@ -48,6 +52,8 @@ async function* htmlFiles(dir) {
 const routes = [""];
 for await (const file of htmlFiles(root)) {
   const route = relative(root, file).slice(0, -".html".length);
+  // The root layout is shared, so every page is rendered with the Polish language tag.
+  if (route === "en" || route.startsWith("en/")) await writeFile(file, (await readFile(file, "utf8")).replace('<html lang="pl"', '<html lang="en"'));
   if (route === "index" || route === "404" || route.endsWith("/index")) continue;
   await mkdir(join(root, route), { recursive: true });
   await copyFile(file, join(root, route, "index.html"));

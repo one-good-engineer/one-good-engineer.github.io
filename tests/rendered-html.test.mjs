@@ -121,7 +121,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/blog/jak-dodac-serwer-mcp-do-katalogu-claude/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/en/blog/submit-mcp-server-to-claude-directory/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/`, `${SITE}/en/blog/`, `${SITE}/blog/adnotacje-narzedzi-mcp-badanie/`, `${SITE}/en/blog/mcp-tool-annotations-survey/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/blog/jak-dodac-serwer-mcp-do-katalogu-claude/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/en/blog/submit-mcp-server-to-claude-directory/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -449,9 +449,36 @@ test("links the Claude directory guide from the platform guide and to the free c
     assert.ok(guides[index].includes(`rel="canonical" href="${SITE}${urls[locale]}"`));
     assert.ok(guides[index].includes(`rel="alternate" hrefLang="${other}" href="${SITE}${urls[other]}"`));
     assert.ok(guides[index].includes(`href="${locale === "pl" ? "/wtyczka/" : "/en/plugin/"}"`));
-    const schema = JSON.parse(guides[index].match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-    assert.equal(schema.mainEntityOfPage, `${SITE}${urls[locale]}`);
-    assert.equal(schema.datePublished, "2026-12-23");
+    const [article, breadcrumbs] = JSON.parse(guides[index].match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+    assert.equal(article.mainEntityOfPage, `${SITE}${urls[locale]}`);
+    assert.equal(article.datePublished, "2026-12-23");
+    assert.deepEqual(breadcrumbs.itemListElement.map((crumb) => crumb.item), [`${SITE}${locale === "pl" ? "/" : "/en/"}`, `${SITE}${locale === "pl" ? "/blog/" : "/en/blog/"}`, `${SITE}${urls[locale]}`]);
+  }
+});
+
+test("tags every page with its own language and links the blog index from it", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+  for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = new URL(location).pathname;
+    const locale = path.startsWith("/en/") ? "en" : "pl";
+    const page = await readFile(new URL(`${path.slice(1)}index.html`, root), "utf8");
+    assert.match(page, new RegExp(`<html lang="${locale}"`), path);
+    assert.ok(page.includes(`href="${locale === "pl" ? "/blog/" : "/en/blog/"}"`), path);
+  }
+});
+
+test("lists every article on its language's blog index", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+  const [polish, english] = await readRoutes("blog", "en/blog");
+  const articles = [...sitemap.matchAll(/<loc>[^<]*?((?:\/en)?\/blog\/[^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.ok(articles.length >= 7);
+  for (const path of articles) assert.ok((path.startsWith("/en/") ? english : polish).includes(`href="${path}"`), path);
+});
+
+test("reports the same survey figures as the published data set", async () => {
+  const pages = await readRoutes("blog/adnotacje-narzedzi-mcp-badanie", "en/blog/mcp-tool-annotations-survey");
+  for (const [page, of] of [[pages[0], "z"], [pages[1], "of"]]) {
+    for (const [count, total] of [[271, 343], [154, 343], [220, 343], [127, 343], [64, 343], [69, 151], [50, 131], [8, 61]]) assert.ok(page.includes(`<td>${count} ${of} ${total}</td>`), `${count} ${of} ${total}`);
   }
 });
 

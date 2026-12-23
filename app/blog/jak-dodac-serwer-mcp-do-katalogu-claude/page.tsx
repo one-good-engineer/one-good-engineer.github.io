@@ -8,6 +8,7 @@ const meta = directoryGuideMeta("pl");
 
 export const metadata: Metadata = {
   ...meta,
+  title: {absolute: meta.title},
   alternates: {canonical: directoryGuideUrl.pl, languages: {...directoryGuideUrl, "x-default": directoryGuideUrl.en}},
   openGraph: {...meta, type: "article", locale: "pl_PL", url: directoryGuideUrl.pl, images: [INTEGRATIONS_OG_IMAGE.pl]},
   twitter: {card: "summary_large_image", ...meta, images: [INTEGRATIONS_OG_IMAGE.pl.url]},
