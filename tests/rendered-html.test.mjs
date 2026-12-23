@@ -475,10 +475,10 @@ test("lists every article on its language's blog index", async () => {
   for (const path of articles) assert.ok((path.startsWith("/en/") ? english : polish).includes(`href="${path}"`), path);
 });
 
-test("reports the same survey figures as the published data set", async () => {
+test("prints the same survey figures in both languages", async () => {
   const pages = await readRoutes("blog/adnotacje-narzedzi-mcp-badanie", "en/blog/mcp-tool-annotations-survey");
   for (const [page, of] of [[pages[0], "z"], [pages[1], "of"]]) {
-    for (const [count, total] of [[271, 343], [154, 343], [220, 343], [127, 343], [64, 343], [69, 151], [50, 131], [8, 61]]) assert.ok(page.includes(`<td>${count} ${of} ${total}</td>`), `${count} ${of} ${total}`);
+    for (const [count, total] of [[361, 455], [199, 455], [303, 455], [165, 455], [66, 455], [81, 187], [65, 184], [19, 84]]) assert.ok(page.includes(`<td>${count} ${of} ${total}</td>`), `${count} ${of} ${total}`);
   }
 });
 
