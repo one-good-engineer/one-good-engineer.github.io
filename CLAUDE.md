@@ -76,9 +76,13 @@ just columns, or its rows collapse to the border width.
 
 ## Domain
 
-`onegoodengineer.pl` is registered at OVH (renews Sep 2027) with OVH's own DNS: four `A` and four
-`AAAA` records to GitHub Pages at the apex, `www` as a CNAME to `one-good-engineer.github.io`,
-and `v=spf1 -all` because nothing sends mail from it. The custom domain is set in the Pages
+`onegoodengineer.pl` is registered at OVH (renews Sep 2027), with DNS at Cloudflare (Free plan) since
+2026-12-23: edits to the OVH zone do nothing. Four `A` and four `AAAA` records point the apex to
+GitHub Pages and `www` is a CNAME to `one-good-engineer.github.io`. Keep these **DNS only**: proxied,
+they stop GitHub from renewing the certificate. Mail is received at OVH (`MX`) and sent through Resend
+from the `send` and `rsend` subdomains, so the apex keeps `v=spf1 -all`. `mcp.onegoodengineer.pl` is
+the Worker from `one-good-engineer/mcp`; `wrangler deploy` there creates its record.
+The custom domain is set in the Pages
 settings (via `gh api .../pages`), which is what makes GitHub issue the certificate and redirect
 the github.io host. Setting it before the DNS delegation is public takes the site offline, because
 the redirect starts immediately; that happened once on 2026-09-11.
