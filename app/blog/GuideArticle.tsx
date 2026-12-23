@@ -9,6 +9,10 @@ export type GuideCopy = {
   ctaTitle: string; ctaBody: string; ctaButton: string; ctaPrices: string; footer: string; author: string;
 };
 
+export const Table = ({head, rows}: {head: readonly string[]; rows: readonly (readonly string[])[]}) => (
+  <div className="howto-table"><table><thead><tr>{head.map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead><tbody>{rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>
+);
+
 type Props = {locale: Locale; copy: GuideCopy; urls: Record<Locale, string>; published: string};
 
 export default function GuideArticle({locale, copy: c, urls, published}: Props) {

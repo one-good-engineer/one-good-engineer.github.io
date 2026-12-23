@@ -19,6 +19,8 @@ const routeSources = {
   "lokalne-ai-dla-firm": ["app/lokalne-ai-dla-firm"],
   blog: ["app/blog"],
   "en/blog": ["app/en/blog", "app/blog"],
+  "blog/ile-kosztuje-serwer-mcp": ["app/blog/ile-kosztuje-serwer-mcp", "app/blog/CostGuide.tsx", "app/integracje-chatgpt-claude/packages.ts"],
+  "en/blog/mcp-server-cost": ["app/en/blog/mcp-server-cost", "app/blog/CostGuide.tsx", "app/integracje-chatgpt-claude/packages.ts"],
   "blog/adnotacje-narzedzi-mcp-badanie": ["app/blog/adnotacje-narzedzi-mcp-badanie", "app/blog/SurveyGuide.tsx"],
   "en/blog/mcp-tool-annotations-survey": ["app/en/blog/mcp-tool-annotations-survey", "app/blog/SurveyGuide.tsx"],
   "blog/lokalne-ai-do-reklamacji-na-macu": ["app/blog/lokalne-ai-do-reklamacji-na-macu"],

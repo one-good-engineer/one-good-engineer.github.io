@@ -121,7 +121,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/`, `${SITE}/en/blog/`, `${SITE}/blog/adnotacje-narzedzi-mcp-badanie/`, `${SITE}/en/blog/mcp-tool-annotations-survey/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/blog/jak-dodac-serwer-mcp-do-katalogu-claude/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/en/blog/submit-mcp-server-to-claude-directory/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/`, `${SITE}/en/blog/`, `${SITE}/blog/ile-kosztuje-serwer-mcp/`, `${SITE}/en/blog/mcp-server-cost/`, `${SITE}/blog/adnotacje-narzedzi-mcp-badanie/`, `${SITE}/en/blog/mcp-tool-annotations-survey/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/blog/jak-dodac-serwer-mcp-do-katalogu-claude/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/en/blog/submit-mcp-server-to-claude-directory/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -473,6 +473,13 @@ test("lists every article on its language's blog index", async () => {
   const articles = [...sitemap.matchAll(/<loc>[^<]*?((?:\/en)?\/blog\/[^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.ok(articles.length >= 7);
   for (const path of articles) assert.ok((path.startsWith("/en/") ? english : polish).includes(`href="${path}"`), path);
+});
+
+test("quotes the current package prices in the cost guide", async () => {
+  const pages = await readRoutes("blog/ile-kosztuje-serwer-mcp", "en/blog/mcp-server-cost");
+  for (const [index, locale] of ["pl", "en"].entries()) {
+    for (const {price} of packages[locale]) assert.ok(pages[index].includes(price), `${locale} ${price}`);
+  }
 });
 
 test("prints the same survey figures in both languages", async () => {

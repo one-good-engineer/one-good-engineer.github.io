@@ -1,7 +1,7 @@
 import type {Locale} from "../SiteChrome";
 import {pluginUrl} from "../integracje-chatgpt-claude/packages.ts";
 import {directoryGuideUrl} from "./DirectoryGuide";
-import GuideArticle, {type GuideCopy} from "./GuideArticle";
+import GuideArticle, {Table, type GuideCopy} from "./GuideArticle";
 
 export const surveyUrl = {pl: "/blog/adnotacje-narzedzi-mcp-badanie/", en: "/en/blog/mcp-tool-annotations-survey/"} as const;
 
@@ -21,10 +21,6 @@ const readTool = `{
     "openWorldHint": false
   }
 }`;
-
-const Table = ({head, rows}: {head: readonly string[]; rows: readonly (readonly string[])[]}) => (
-  <div className="howto-table"><table><thead><tr>{head.map((cell) => <th scope="col" key={cell}>{cell}</th>)}</tr></thead><tbody>{rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>
-);
 
 const copy: Record<Locale, GuideCopy> = {
   pl: {

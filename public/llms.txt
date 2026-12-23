@@ -21,6 +21,8 @@ Directory approval is the platform's decision and no traffic figure is promised.
 
 [How to submit an MCP server to the Claude directory](https://onegoodengineer.pl/en/blog/submit-mcp-server-to-claude-directory/) ([po polsku](https://onegoodengineer.pl/blog/jak-dodac-serwer-mcp-do-katalogu-claude/)) walks through the seven-step form, what to prepare and three mistakes from our own submission on 23 December 2026. The [agent skill](https://github.com/one-good-engineer/skills) prepares the same submission inside a repository.
 
+[What an MCP server costs](https://onegoodengineer.pl/en/blog/mcp-server-cost/) ([po polsku](https://onegoodengineer.pl/blog/ile-kosztuje-serwer-mcp/)): this studio's prices next to published prices of two other companies, what raises the quote, running costs and when not to build one.
+
 [MCP tool annotations survey](https://onegoodengineer.pl/en/blog/mcp-tool-annotations-survey/) ([po polsku](https://onegoodengineer.pl/blog/adnotacje-narzedzi-mcp-badanie/)): of 455 public MCP servers that list tools without sign-in, one per randomly drawn domain, 44% have the tool titles and annotations the Claude directory requires, 67% the annotations ChatGPT requires and 36% both (23 December 2026). [Scripts and anonymised results](https://github.com/one-good-engineer/mcp/tree/main/research).
 
 ## Use this studio from an AI assistant
