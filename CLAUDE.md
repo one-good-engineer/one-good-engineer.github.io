@@ -89,8 +89,8 @@ the redirect starts immediately; that happened once on 2026-09-11.
 
 ## Things that look like cruft but are not
 
-- **`public/a43fde22319398b321c0b6c609ce6be0.txt`** is the public IndexNow key. Bing reads it when new URLs are announced to
-  `api.indexnow.org`; deleting it makes those announcements fail.
+- **`public/a43fde22319398b321c0b6c609ce6be0.txt`** is the public IndexNow key. `node scripts/indexnow.mjs` uses it after a
+  deploy to announce new pages to Bing; deleting it makes that fail.
 
 - **`worker/index.ts`** looks like leftover scaffolding. `vite.config.ts` points at it as the
   Cloudflare worker entry, so removing it breaks the build. `tsc --noEmit` reports two type errors
