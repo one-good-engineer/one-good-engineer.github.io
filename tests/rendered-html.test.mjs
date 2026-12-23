@@ -433,6 +433,7 @@ test("prints one set of integration prices on the page, in its structured data a
 test("keeps all three demo answers in the HTML and labels what is illustration and what is real", async () => {
   const [polish, english] = await readIntegrations();
   for (const phrase of ["Nie mam dostępu do bieżących notowań", "Zysk netto w trzecim kwartale wyniósł 109 mln zł", "Karta CD Projekt z serwera Agent Rynku"]) assert.ok(polish.includes(phrase), phrase);
+  for (const page of [polish, english]) assert.match(page, /href="https:\/\/claude\.ai\/directory\/agent-rynku"/);
   for (const phrase of ["I do not have access to live quotes", "Net profit in the third quarter was PLN 109 million", "CD Projekt card from the Agent Rynku server"]) assert.ok(english.includes(phrase), phrase);
   assert.match(polish, /Rozmowa jest ilustracją\. Karta i liczby są prawdziwe/);
   assert.match(english, /The conversation is an illustration\. The card and the figures are real/);

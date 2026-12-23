@@ -15,7 +15,7 @@ Contact: kontakt@onegoodengineer.pl
 - Full integration: from 7 000 EUR / 29 900 PLN. OAuth sign-in, permission scopes, MCP Apps cards and a plugin with a skill
 - Care: 350 EUR / 1 490 PLN per month. Monthly re-tests, fixes after platform changes and a usage report
 
-Directory approval is the platform's decision and no traffic figure is promised. The public reference is the [Agent Rynku MCP server](https://agentrynku.pl/mcp): 92 tools on 22 December 2026, six of them without sign-in, two returning an MCP App card.
+Directory approval is the platform's decision and no traffic figure is promised. The public reference is Agent Rynku, [listed in the Claude directory](https://claude.ai/directory/agent-rynku). Its [MCP server](https://agentrynku.pl/mcp) had 92 tools on 22 December 2026, six of them without sign-in, two returning an MCP App card.
 
 [How to get your product into ChatGPT, Claude and Gemini](https://onegoodengineer.pl/en/blog/product-in-chatgpt-claude-gemini/) ([po polsku](https://onegoodengineer.pl/blog/produkt-w-chatgpt-claude-gemini/)) compares submission requirements, suggestion rules and rejection reasons, with primary sources.
 

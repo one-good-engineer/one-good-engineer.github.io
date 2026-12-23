@@ -29,9 +29,9 @@ const copy = {
     ],
     surfacesLink: "Wymagania każdej platformy, ze źródłami",
     pricesTitle: "Cztery zakresy, ceny netto.", pricesIntro: "Dokładną cenę i termin podaję po obejrzeniu API lub bazy, przed startem. Kod i konta w katalogach należą do Ciebie.",
-    proofTitle: "Najpierw zrobiłem to na własnym produkcie.", proofBody: "Agent Rynku to mój serwis z danymi giełdowymi. Jego serwer MCP działa publicznie, więc możesz go sprawdzić bez rozmowy ze mną. Wklej to polecenie do terminala albo podaj adres serwera swojemu asystentowi.",
+    proofTitle: "Najpierw zrobiłem to na własnym produkcie.", proofBody: "Agent Rynku to mój serwis z danymi giełdowymi. Przeszedł recenzję i jest w katalogu Claude. Jego serwer MCP działa publicznie, więc możesz go sprawdzić bez rozmowy ze mną. Wklej to polecenie do terminala albo podaj adres serwera swojemu asystentowi.",
     proof: [["92", "narzędzia na jednym serwerze"], ["6", "działa bez logowania, reszta po zgodzie OAuth"], ["2", "zwracają interaktywną kartę MCP App"]] as readonly Pair[],
-    proofLink: "Zobacz serwer Agenta Rynku", pluginLink: "Dodaj wtyczkę tego studia",
+    proofListing: "Zobacz wpis w katalogu Claude", proofLink: "Zobacz serwer Agenta Rynku", pluginLink: "Dodaj wtyczkę tego studia",
     marketTitle: "Mały kanał, który szybko rośnie.",
     market: [["1,18%", "ruchu na stronach pochodziło w listopadzie 2026 z platform AI, o 263% więcej niż rok wcześniej. Próba: 101 574 witryny.", "SE Ranking", "https://seranking.com/blog/ai-traffic-research-study/"], ["94 z 181", "narzędzi dla programistów w moim zestawieniu ma już odpowiadający serwer MCP. Pomiar z 22 grudnia 2026.", "Let Agents In", "https://letagentsin.com/report"]],
     limitsTitle: "Czego nie obiecuję.",
@@ -63,9 +63,9 @@ const copy = {
     ],
     surfacesLink: "Requirements of each platform, with sources",
     pricesTitle: "Four scopes, net prices.", pricesIntro: "You get the exact price and date after I look at the API or database, before work starts. The code and directory accounts belong to you.",
-    proofTitle: "I did it on my own product first.", proofBody: "Agent Rynku is my stock market data service. Its MCP server is public, so you can check it without talking to me. Paste this command into a terminal, or give the server address to your assistant.",
+    proofTitle: "I did it on my own product first.", proofBody: "Agent Rynku is my stock market data service. It passed review and is listed in the Claude directory. Its MCP server is public, so you can check it without talking to me. Paste this command into a terminal, or give the server address to your assistant.",
     proof: [["92", "tools on one server"], ["6", "work without signing in, the rest after OAuth consent"], ["2", "return an interactive MCP App card"]] as readonly Pair[],
-    proofLink: "See the Agent Rynku server", pluginLink: "Add this studio's plugin",
+    proofListing: "See the Claude directory listing", proofLink: "See the Agent Rynku server", pluginLink: "Add this studio's plugin",
     marketTitle: "A small channel that is growing fast.",
     market: [["1.18%", "of website traffic came from AI platforms in November 2026, up 263% in a year. Sample: 101,574 websites.", "SE Ranking", "https://seranking.com/blog/ai-traffic-research-study/"], ["94 of 181", "developer tools in my corpus already have an MCP server that responds. Measured on 22 December 2026.", "Let Agents In", "https://letagentsin.com/report"]],
     limitsTitle: "What I do not promise.",
@@ -155,7 +155,7 @@ export default function IntegrationsPage({locale}: {locale: Locale}) {
         </section>
 
         <section className="integrations-section integrations-proof section-pad" id={id.proof}>
-          <div><h2>{c.proofTitle}</h2><p>{c.proofBody}</p><a className="text-link" href="https://agentrynku.pl/mcp" target="_blank" rel="noreferrer">{c.proofLink}<span aria-hidden="true">↗</span></a><br /><a className="text-link" href={pluginUrl[locale]}>{c.pluginLink}<span aria-hidden="true">→</span></a></div>
+          <div><h2>{c.proofTitle}</h2><p>{c.proofBody}</p><a className="text-link" href="https://claude.ai/directory/agent-rynku" target="_blank" rel="noreferrer">{c.proofListing}<span aria-hidden="true">↗</span></a><br /><a className="text-link" href="https://agentrynku.pl/mcp" target="_blank" rel="noreferrer">{c.proofLink}<span aria-hidden="true">↗</span></a><br /><a className="text-link" href={pluginUrl[locale]}>{c.pluginLink}<span aria-hidden="true">→</span></a></div>
           <div className="proof-terminal"><pre><code>{curl}</code></pre><dl>{c.proof.map(([value, label]) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}</dl></div>
         </section>
 
