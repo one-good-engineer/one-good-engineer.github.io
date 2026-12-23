@@ -89,6 +89,9 @@ the redirect starts immediately; that happened once on 2026-09-11.
 
 ## Things that look like cruft but are not
 
+- **`public/a43fde22319398b321c0b6c609ce6be0.txt`** is the public IndexNow key. Bing reads it when new URLs are announced to
+  `api.indexnow.org`; deleting it makes those announcements fail.
+
 - **`worker/index.ts`** looks like leftover scaffolding. `vite.config.ts` points at it as the
   Cloudflare worker entry, so removing it breaks the build. `tsc --noEmit` reports two type errors
   in it (`Fetcher`, `D1Database`) because `@cloudflare/workers-types` is not installed. No CI step
