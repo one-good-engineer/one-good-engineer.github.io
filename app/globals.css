@@ -96,7 +96,7 @@ a { color: inherit; text-decoration: none; }
 .service-card { min-height: 320px; padding: 35px; display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .3s; }
 .service-card:nth-child(2n) { border-right: 0; } .service-card:nth-child(n+3) { border-bottom: 0; }
 .service-card:hover { background: rgba(255,255,255,.025); }
-.service-number { color: #5e645e; font: 10px var(--font-geist-mono); }
+.service-number { color: #929891; font: .75rem var(--font-geist-mono); }
 .service-body { margin-top: auto; padding-top: 46px; }
 .service-card h3 { margin: 0 0 15px; font-size: 27px; letter-spacing: -.035em; font-weight: 540; }
 .service-card p { max-width: 46ch; color: #929891; line-height: 1.65; font-size: 15px; margin: 0; }
