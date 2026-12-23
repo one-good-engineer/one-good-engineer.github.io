@@ -23,7 +23,7 @@ const copy: Record<Locale, GuideCopy> = {
     lead: `Serwer, który tylko odczytuje dane, kosztuje u mnie ${price("pl", "launch")} netto. Wersja z logowaniem klienta i zapisem ${price("pl", "full")}. Poniżej porównuję to z cennikami innych firm i pokazuję, co podnosi wycenę.`,
     short: "W skrócie",
     shortItems: [
-      <>Opublikowane ceny prostego serwera zaczynają się od 3 000 do 8 000 USD, zależnie od firmy.</>,
+      <>Dwie porównane firmy wyceniają prosty serwer od 3 000 i od 8 000 USD.</>,
       <>Najwięcej zmienia logowanie klienta i zapis danych. Liczba narzędzi ma mniejsze znaczenie.</>,
       <>Hosting małego serwera to zwykle najmniejsza pozycja. Większą są poprawki po zmianach platform.</>,
     ],
@@ -31,10 +31,11 @@ const copy: Record<Locale, GuideCopy> = {
       {id: "ceny", nav: "Ceny", title: "Ile biorą firmy, które podają ceny", body: <>
         <Table head={["Firma", "Prosty serwer", "Większy zakres"]} rows={[
           ["One Good Engineer (ja)", price("pl", "launch"), price("pl", "full")],
-          ["Ronas IT", "od 3 000 USD", "od 6 000 do ponad 10 000 USD"],
-          ["Groovy Web", "8 000-18 000 USD", "30 000-60 000 USD za kilka systemów"],
+          ["Ronas IT", "od 3 000 USD", "od 6 000 USD"],
+          ["Groovy Web", "8 000-18 000 USD", "15 000-30 000 USD"],
         ]} />
-        <p>Źródła: {link(ronas, "cennik Ronas IT")} i {link(groovy, "zestawienie Groovy Web")}, odczytane 23 grudnia 2026. Każda firma inaczej rozumie „prosty serwer”, więc porównuj zakres, a nie samą kwotę. Moje ceny są netto.</p>
+        <p>Źródła: {link(ronas, "cennik Ronas IT")} i {link(groovy, "zestawienie Groovy Web")}, odczytane 23 grudnia 2026. Moje ceny są netto. Obie firmy mają też droższe wdrożenia korporacyjne: Ronas IT od 10 000 USD, Groovy Web 30 000-60 000 USD.</p>
+        <p>Porównuj zakres, a nie samą kwotę. Prosty serwer Ronas IT łączy 1-2 zasoby lub narzędzia i ma podstawowe uwierzytelnianie. W Groovy Web to połączenie jednego wewnętrznego systemu.</p>
         <p>U mnie prosty serwer oznacza do ośmiu narzędzi tylko do odczytu na Twoim API lub bazie, testy w ChatGPT i Claude oraz komplet zgłoszeniowy do obu katalogów.</p>
       </>},
       {id: "co-podnosi", nav: "Co podnosi cenę", title: "Co podnosi cenę", body: <>
@@ -44,13 +45,13 @@ const copy: Record<Locale, GuideCopy> = {
           <li><strong>Brak gotowego API.</strong> Serwer może czytać z bazy lub eksportu, ale ktoś musi ustalić, co znaczą dane.</li>
           <li><strong>Karty w rozmowie.</strong> Interaktywny widok w Twojej marce to osobny interfejs do zaprojektowania i sprawdzenia.</li>
         </ul>
-        <p>Sam kod bywa krótki. Mój {link(source, "publiczny serwer")} ma cztery narzędzia tylko do odczytu, nie wymaga logowania i mieści się w około 540 wierszach, plus 160 wierszy testów. Resztę pracy zajmują opisy narzędzi, próby na prawdziwych pytaniach i wymagania katalogów.</p>
+        <p>Sam kod bywa krótki. Mój {link(source, "publiczny serwer")} ma cztery narzędzia tylko do odczytu, nie wymaga logowania i mieści się w około 540 wierszach, plus 160 wierszy testów. Reszta pracy to opisy narzędzi, próby na prawdziwych pytaniach i wymagania katalogów.</p>
       </>},
       {id: "utrzymanie", nav: "Utrzymanie", title: "Ile kosztuje utrzymanie", body: <>
         <ul>
-          <li><strong>Hosting.</strong> Mój serwer działa na Cloudflare Workers. {link(workers, "Cennik")} obejmuje darmowe 100 000 zapytań dziennie, a płatny plan zaczyna się od 5 USD miesięcznie. Twoja baza i API to osobny koszt.</li>
+          <li><strong>Hosting.</strong> Mój serwer działa na Cloudflare Workers. Darmowy plan w {link(workers, "cenniku")} obejmuje 100 000 zapytań dziennie, a płatny zaczyna się od 5 USD miesięcznie. Twoja baza i API to osobny koszt.</li>
           <li><strong>Model AI.</strong> W ChatGPT i Claude rozmowa idzie z konta użytkownika. Płacisz za model dopiero wtedy, gdy Twój serwer sam go wywołuje.</li>
-          <li><strong>Katalogi.</strong> Za zgłoszenie do katalogu Claude i oficjalnego rejestru MCP nic nie zapłaciłem.</li>
+          <li><strong>Katalogi.</strong> Osobnej opłaty za zgłoszenie do katalogu Claude nie ma, ale potrzebny jest płatny plan Claude. Wpis w oficjalnym rejestrze MCP nic mnie nie kosztował.</li>
           <li><strong>Poprawki.</strong> Zmieniają się protokół, zasady katalogów i sposób, w jaki modele wybierają narzędzia. U mnie comiesięczne testy i poprawki kosztują {price("pl", "care")} miesięcznie. Możesz też robić je samodzielnie, bo kod należy do Ciebie.</li>
         </ul>
       </>},
@@ -81,7 +82,7 @@ const copy: Record<Locale, GuideCopy> = {
     lead: `I charge ${price("en", "launch")} net for a server that only reads data, and ${price("en", "full")} for one with customer sign-in and writes. Below I compare that with other published prices and show what raises a quote.`,
     short: "In short",
     shortItems: [
-      <>Published prices for a simple server start between $3,000 and $8,000, depending on the company.</>,
+      <>The two companies I compare start a simple server at $3,000 and $8,000.</>,
       <>Customer sign-in and writing data change the price most. The number of tools matters less.</>,
       <>Hosting a small server is usually the smallest item. Fixes after platform changes cost more.</>,
     ],
@@ -89,10 +90,11 @@ const copy: Record<Locale, GuideCopy> = {
       {id: "prices", nav: "Prices", title: "What companies with public prices charge", body: <>
         <Table head={["Company", "Simple server", "Larger scope"]} rows={[
           ["One Good Engineer (me)", price("en", "launch"), price("en", "full")],
-          ["Ronas IT", "from $3,000", "from $6,000 to over $10,000"],
-          ["Groovy Web", "$8,000-18,000", "$30,000-60,000 for several systems"],
+          ["Ronas IT", "from $3,000", "from $6,000"],
+          ["Groovy Web", "$8,000-18,000", "$15,000-30,000"],
         ]} />
-        <p>Sources: the {link(ronas, "Ronas IT price list")} and the {link(groovy, "Groovy Web breakdown")}, read on 23 December 2026. Each company means something different by a simple server, so compare the scope and not only the figure. My prices exclude VAT.</p>
+        <p>Sources: the {link(ronas, "Ronas IT price list")} and the {link(groovy, "Groovy Web breakdown")}, read on 23 December 2026. My prices exclude VAT. Both companies also sell larger enterprise projects: Ronas IT from $10,000, Groovy Web at $30,000-60,000.</p>
+        <p>Compare the scope and not only the figure. A simple server from Ronas IT connects 1-2 resources or tools and includes basic authentication. At Groovy Web it connects one internal system.</p>
         <p>For me a simple server means up to eight read-only tools on your API or database, tests in ChatGPT and Claude, and a submission package for both directories.</p>
       </>},
       {id: "what-raises-it", nav: "What raises it", title: "What raises the price", body: <>
@@ -106,9 +108,9 @@ const copy: Record<Locale, GuideCopy> = {
       </>},
       {id: "running-costs", nav: "Running costs", title: "What it costs to run", body: <>
         <ul>
-          <li><strong>Hosting.</strong> My server runs on Cloudflare Workers. The {link(workers, "price list")} includes 100,000 free requests a day, and the paid plan starts at $5 a month. Your database and API are a separate cost.</li>
+          <li><strong>Hosting.</strong> My server runs on Cloudflare Workers. The free plan on the {link(workers, "price list")} covers 100,000 requests a day, and the paid one starts at $5 a month. Your database and API are a separate cost.</li>
           <li><strong>The AI model.</strong> In ChatGPT and Claude the conversation runs on the user’s account. You pay for a model only if your server calls one itself.</li>
-          <li><strong>Directories.</strong> I paid nothing to submit to the Claude directory and the official MCP Registry.</li>
+          <li><strong>Directories.</strong> The Claude directory has no separate submission fee, but you need a paid Claude plan to submit. My entry in the official MCP Registry cost nothing.</li>
           <li><strong>Fixes.</strong> The protocol, the directory rules and the way models pick tools all change. I charge {price("en", "care")} a month for monthly tests and fixes. You can also do them yourself, because the code is yours.</li>
         </ul>
       </>},

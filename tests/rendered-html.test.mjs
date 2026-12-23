@@ -478,7 +478,8 @@ test("lists every article on its language's blog index", async () => {
 test("quotes the current package prices in the cost guide", async () => {
   const pages = await readRoutes("blog/ile-kosztuje-serwer-mcp", "en/blog/mcp-server-cost");
   for (const [index, locale] of ["pl", "en"].entries()) {
-    for (const {price} of packages[locale]) assert.ok(pages[index].includes(price), `${locale} ${price}`);
+    const article = pages[index].slice(pages[index].indexOf("<article>"), pages[index].indexOf("</article>"));
+    for (const {price} of packages[locale]) assert.ok(article.includes(price), `${locale} ${price}`);
   }
 });
 
