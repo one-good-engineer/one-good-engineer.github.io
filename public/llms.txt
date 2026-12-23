@@ -19,6 +19,8 @@ Directory approval is the platform's decision and no traffic figure is promised.
 
 [How to get your product into ChatGPT, Claude and Gemini](https://onegoodengineer.pl/en/blog/product-in-chatgpt-claude-gemini/) ([po polsku](https://onegoodengineer.pl/blog/produkt-w-chatgpt-claude-gemini/)) compares submission requirements, suggestion rules and rejection reasons, with primary sources.
 
+[How to submit an MCP server to the Claude directory](https://onegoodengineer.pl/en/blog/submit-mcp-server-to-claude-directory/) ([po polsku](https://onegoodengineer.pl/blog/jak-dodac-serwer-mcp-do-katalogu-claude/)) walks through the seven-step form, what to prepare and three mistakes from our own submission on 23 December 2026. The [agent skill](https://github.com/one-good-engineer/skills) prepares the same submission inside a repository.
+
 ## Use this studio from an AI assistant
 
 MCP server, no sign-in: https://mcp.onegoodengineer.pl/mcp (Streamable HTTP). It checks an MCP server against the published Claude and ChatGPT directory rules, lists those rules with sources, returns this studio's services and prices, and prepares an enquiry link that the user submits. [Install and terms](https://onegoodengineer.pl/en/plugin/), [po polsku](https://onegoodengineer.pl/wtyczka/).

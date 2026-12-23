@@ -1,8 +1,7 @@
-import type {ReactNode} from "react";
 import {articleUrl} from "../integracje-chatgpt-claude/IntegrationsPage";
-import {packageUrl} from "../integracje-chatgpt-claude/packages.ts";
-import {Footer, TopBar, type Locale} from "../SiteChrome";
-import {INTEGRATIONS_OG_IMAGE, SITE} from "../site";
+import type {Locale} from "../SiteChrome";
+import {directoryGuideUrl} from "./DirectoryGuide";
+import GuideArticle, {type GuideCopy} from "./GuideArticle";
 
 const link = (href: string, label: string) => <a href={href} target="_blank" rel="noreferrer">{label}</a>;
 
@@ -26,13 +25,7 @@ const trackedLink = `https://agentrynku.pl/asset/KGHM
   &utm_medium=curl
   &utm_content=search_gpw_companies`;
 
-type Copy = {
-  title: string; description: string; date: string; lead: string; short: string; shortItems: readonly ReactNode[];
-  sections: readonly {id: string; nav?: string; title: string; body: ReactNode}[];
-  ctaTitle: string; ctaBody: string; ctaButton: string; ctaPrices: string; footer: string; author: string;
-};
-
-const copy: Record<Locale, Copy> = {
+const copy: Record<Locale, GuideCopy> = {
   pl: {
     title: "Jak wprowadzić swój produkt do ChatGPT, Claude i Gemini",
     description: "Wymagania katalogów OpenAI i Anthropic, sytuacja w Gemini, MCP Apps i powody odrzuceń. Stan na 22 grudnia 2026, ze źródłami.",
@@ -55,6 +48,7 @@ const copy: Record<Locale, Copy> = {
         <p>Do {link(claudeSubmission, "zgłoszenia")} przygotuj:</p>
         <ul><li>tytuł i oznaczenie odczytu albo zapisu przy każdym narzędziu,</li><li>OAuth 2.0, jeśli serwer wymaga logowania,</li><li>politykę prywatności, dokumentację i kontakt do wsparcia,</li><li>{link(claudePolicy, "konto testowe z danymi i co najmniej trzy przykłady użycia")}.</li></ul>
         <p>Skille zgłasza się w paczce jako {link(claudePlugins, "wtyczkę")}, z repozytorium na GitHubie, które przed publikacją musi być publiczne. Zdalny serwer MCP zgłaszasz wtedy osobno.</p>
+        <p>Jak wygląda formularz krok po kroku, opisałem w tekście <a href={directoryGuideUrl.pl}>Jak dodać serwer MCP do katalogu Claude</a>.</p>
         <h3>ChatGPT</h3>
         <p>W ChatGPT zgłaszasz wtyczkę. Wtyczka może zawierać {link(openaiSubmission, "połączenia MCP, skille albo oba te elementy")}, a interfejs jest opcjonalny. Potrzebujesz:</p>
         <ul><li>zweryfikowanej tożsamości osoby lub firmy oraz domeny,</li><li>pięciu testów pozytywnych i trzech negatywnych,</li><li>nagrania pokazującego działanie,</li><li>polityki prywatności i {link(openaiGuidelines, "konta demo z przykładowymi danymi")}.</li></ul>
@@ -108,6 +102,7 @@ const copy: Record<Locale, Copy> = {
         <p>For the {link(claudeSubmission, "submission")}, prepare:</p>
         <ul><li>a title and a read or write annotation on every tool,</li><li>OAuth 2.0 if the server requires sign-in,</li><li>a privacy policy, documentation and a support contact,</li><li>{link(claudePolicy, "a test account with data and at least three usage examples")}.</li></ul>
         <p>Skills are submitted in a bundle as a {link(claudePlugins, "plugin")}, from a GitHub repository that must be public before the listing goes live. A remote MCP server is then submitted separately.</p>
+        <p>For the form itself, step by step, read <a href={directoryGuideUrl.en}>How to submit an MCP server to the Claude directory</a>.</p>
         <h3>ChatGPT</h3>
         <p>In ChatGPT you submit a plugin. It can include {link(openaiSubmission, "MCP connections, skills, or both")}, and the interface is optional. You need:</p>
         <ul><li>a verified individual or business identity, and a verified domain,</li><li>five positive and three negative test cases,</li><li>a video walkthrough,</li><li>a privacy policy and {link(openaiGuidelines, "a demo account with sample data")}.</li></ul>
@@ -144,29 +139,5 @@ const copy: Record<Locale, Copy> = {
 export const guideMeta = (locale: Locale) => ({title: copy[locale].title, description: copy[locale].description});
 
 export default function PlatformGuide({locale}: {locale: Locale}) {
-  const c = copy[locale];
-  const other = locale === "pl" ? "en" : "pl";
-  const url = `${SITE}${articleUrl[locale]}`;
-  const offer = packageUrl[locale];
-  const schema = {
-    "@context": "https://schema.org", "@type": "BlogPosting", headline: c.title, description: c.description, datePublished: "2026-12-22", dateModified: "2026-12-22",
-    inLanguage: locale === "pl" ? "pl-PL" : "en", image: `${SITE}${INTEGRATIONS_OG_IMAGE[locale].url}`, mainEntityOfPage: url,
-    author: {"@type": "Person", name: c.author, url: "https://krystian-gwizdala.github.io/"}, publisher: {"@type": "Organization", name: "One Good Engineer & Co.", url: SITE},
-  };
-  return (
-    <div className="site-shell automation-shell howto-article" lang={locale}>
-      <div className="noise" aria-hidden="true" />
-      <TopBar locale={locale} nav={[...c.sections.flatMap(({id, nav}) => nav ? [[nav, `#${id}`] as const] : []), [c.ctaPrices, offer]]} langHref={articleUrl[other]} langLabel={other.toUpperCase()} />
-      <main className="section-pad">
-        <article>
-          <header><h1>{c.title}</h1><p className="howto-byline">{c.author} · <time dateTime="2026-12-22">{c.date}</time></p><p className="howto-lead">{c.lead}</p></header>
-          <aside className="howto-short"><h2>{c.short}</h2><ul>{c.shortItems.map((item, index) => <li key={index}>{item}</li>)}</ul></aside>
-          {c.sections.map(({id, title, body}) => <section id={id} key={id}><h2>{title}</h2>{body}</section>)}
-          <footer className="howto-cta"><h2>{c.ctaTitle}</h2><p>{c.ctaBody}</p><div className="hero-actions"><a className="button button-primary" href={`${offer}#${locale === "pl" ? "kontakt" : "contact"}`}>{c.ctaButton}<span>→</span></a><a className="button button-ghost" href={offer}>{c.ctaPrices}</a></div></footer>
-        </article>
-      </main>
-      <Footer locale={locale} line={c.footer} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema)}} />
-    </div>
-  );
+  return <GuideArticle locale={locale} copy={copy[locale]} urls={articleUrl} published="2026-12-22" />;
 }

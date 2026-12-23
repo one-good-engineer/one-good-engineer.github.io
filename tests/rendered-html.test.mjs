@@ -121,7 +121,7 @@ test("exports a browser-readable XML sitemap with every public page exactly once
     assert.ok(Date.parse(lastmod[1]) <= Date.now(), `lastmod ${lastmod[1]} is in the future`);
   }
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
+  assert.deepEqual(locations, [`${SITE}/`, `${SITE}/en/`, `${SITE}/en/websites/`, `${SITE}/strony/`, `${SITE}/automatyzacje/`, `${SITE}/prywatne-ai/`, `${SITE}/lokalne-ai-dla-firm/`, `${SITE}/blog/lokalne-ai-do-reklamacji-na-macu/`, `${SITE}/en/private-ai/`, `${SITE}/integracje-chatgpt-claude/`, `${SITE}/en/chatgpt-claude-integrations/`, `${SITE}/blog/produkt-w-chatgpt-claude-gemini/`, `${SITE}/blog/jak-dodac-serwer-mcp-do-katalogu-claude/`, `${SITE}/en/blog/product-in-chatgpt-claude-gemini/`, `${SITE}/en/blog/submit-mcp-server-to-claude-directory/`, `${SITE}/wtyczka/`, `${SITE}/en/plugin/`, `${SITE}/prywatnosc/`, `${SITE}/en/privacy/`]);
   for (const location of locations) {
     await access(new URL(`${new URL(location).pathname.slice(1)}index.html`, root));
   }
@@ -438,6 +438,21 @@ test("keeps all three demo answers in the HTML and labels what is illustration a
   assert.match(polish, /Rozmowa jest ilustracją\. Karta i liczby są prawdziwe/);
   assert.match(english, /The conversation is an illustration\. The card and the figures are real/);
   await access(new URL("integrations/mcp-app-card.webp", root));
+});
+
+test("links the Claude directory guide from the platform guide and to the free checker", async () => {
+  const urls = { pl: "/blog/jak-dodac-serwer-mcp-do-katalogu-claude/", en: "/en/blog/submit-mcp-server-to-claude-directory/" };
+  const [guides, platformGuides] = await Promise.all([readRoutes(urls.pl.slice(1, -1), urls.en.slice(1, -1)), readPlatformGuides()]);
+  for (const [index, locale] of ["pl", "en"].entries()) {
+    const other = locale === "pl" ? "en" : "pl";
+    assert.ok(platformGuides[index].includes(`href="${urls[locale]}"`));
+    assert.ok(guides[index].includes(`rel="canonical" href="${SITE}${urls[locale]}"`));
+    assert.ok(guides[index].includes(`rel="alternate" hrefLang="${other}" href="${SITE}${urls[other]}"`));
+    assert.ok(guides[index].includes(`href="${locale === "pl" ? "/wtyczka/" : "/en/plugin/"}"`));
+    const schema = JSON.parse(guides[index].match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+    assert.equal(schema.mainEntityOfPage, `${SITE}${urls[locale]}`);
+    assert.equal(schema.datePublished, "2026-12-23");
+  }
 });
 
 test("links the integrations offer, its guide and the home page in both languages", async () => {
