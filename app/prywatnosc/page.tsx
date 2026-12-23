@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Polityka prywatności",
   description:
-    "Jakie dane zbiera onegoodengineer.pl: formularz briefu przez Formspree i statystyki odwiedzin przez PostHog w Unii Europejskiej. Podstawy prawne, okresy przechowywania, ciasteczka i sposób wycofania zgody.",
+    "Jakie dane zbiera onegoodengineer.pl przez formularze i statystyki odwiedzin, na jakiej podstawie, jak długo i jak wycofać zgodę.",
   alternates: {
     canonical: "/prywatnosc/",
     languages: { en: "/en/privacy/", pl: "/prywatnosc/", "x-default": "/prywatnosc/" },

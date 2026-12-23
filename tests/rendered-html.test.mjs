@@ -476,6 +476,15 @@ test("keeps page titles short enough for a search result", async () => {
   }
 });
 
+test("points every in-page link at an element that exists", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
+  for (const [, path] of sitemap.matchAll(/<loc>https:\/\/[^/]+\/([^<]*)<\/loc>/g)) {
+    const page = await readFile(new URL(`${path}index.html`, root), "utf8");
+    // The brief form reads #brief?plan=<name> itself.
+    for (const [, id] of page.matchAll(/<a [^>]*href="#([^"?]+)/g)) assert.ok(page.includes(`id="${id}"`), `${path}#${id}`);
+  }
+});
+
 test("lists every article on its language's blog index", async () => {
   const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
   const [polish, english] = await readRoutes("blog", "en/blog");
