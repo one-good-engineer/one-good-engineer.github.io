@@ -11,6 +11,7 @@ const listing = "https://claude.ai/directory/one-good-engineer";
 const submission = "https://claude.com/docs/connectors/building/submission";
 const review = "https://claude.com/docs/connectors/building/review-criteria";
 const suggested = "https://claude.com/docs/connectors/building/directory-vs-custom";
+const policy = "https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy";
 const registry = "https://registry.modelcontextprotocol.io";
 const glama = "https://glama.ai/mcp/faq";
 const pulse = "https://www.pulsemcp.com/submit";
@@ -39,9 +40,11 @@ const copy: Record<Locale, GuideCopy> = {
         <ul>
           <li>Publiczny adres serwera, zaczynający się od https.</li>
           <li>Tytuł i oznaczenie <code>readOnlyHint</code> albo <code>destructiveHint</code> przy każdym narzędziu. {link(submission, "Bez tego zgłoszenie nie przejdzie")}.</li>
-          <li>Nazwę, hasło do 200 znaków i opis do 2000 znaków, po angielsku.</li>
+          <li>Nazwę, jednozdaniowe streszczenie do 200 znaków i opis do 2000 znaków. Ja pisałem po angielsku.</li>
           <li>Publiczne strony: dokumentację i politykę prywatności, a do tego kontakt do wsparcia.</li>
           <li>Trzy przykłady użycia razem z poleceniem, które wpisze recenzent.</li>
+          <li>Jeśli serwer wymaga logowania: OAuth 2.0 i {link(policy, "konto testowe z przykładowymi danymi")}.</li>
+          <li>Ikonę. Domyślnie katalog bierze faviconę z adresu serwera.</li>
           <li>Adres e-mail, który naprawdę odbiera pocztę. Na niego odpisze zespół katalogu.</li>
         </ul>
         <p>Tytuły i oznaczenia sprawdzisz naszym darmowym serwerem. <a href={pluginUrl.pl}>Dodaj go do Claude</a> i napisz:</p>
@@ -52,7 +55,7 @@ const copy: Record<Locale, GuideCopy> = {
           <li><strong>Source.</strong> Dodajesz serwer jako własny konektor i wskazujesz sposób logowania.</li>
           <li><strong>Content.</strong> Widzisz narzędzia odczytane z serwera, z opisami i oznaczeniami. To samo zobaczy recenzent.</li>
           <li><strong>Listing.</strong> Nazwa, opis, od jednej do pięciu kategorii i linki.</li>
-          <li><strong>Test & launch.</strong> Przykłady użycia i potwierdzenie, że każde narzędzie zostało uruchomione. Wystarczy MCP Inspector.</li>
+          <li><strong>Test & launch.</strong> Przykłady użycia i potwierdzenie, że każde narzędzie zostało uruchomione. Formularz przyjmuje test w MCP Inspectorze, ale sprawdź serwer także w samym Claude.</li>
           <li><strong>Data handling.</strong> Czyje jest API, czy serwer przetwarza dane o zdrowiu i czy pokazuje treści promocyjne.</li>
           <li><strong>Compliance.</strong> Dane firmy i siedem oświadczeń.</li>
           <li><strong>Review and submit.</strong> Podsumowanie. Przeczytaj je w całości, bo tu wyszedł nasz błąd.</li>
@@ -66,12 +69,12 @@ const copy: Record<Locale, GuideCopy> = {
       </>},
       {id: "uslugi", title: "Serwer, który mówi też o Twoich usługach", body: <>
         <p>Katalog zabrania treści reklamowych. Nasz serwer sprawdza cudze serwery, ale zapytany podaje też ofertę studia. W pytaniu o treści promocyjne wybrałem „Other” i napisałem to wprost. Zgłoszenie przeszło.</p>
-        <p>To jeden przypadek, a nie reguła. Główna funkcja była przydatna bez kupowania czegokolwiek, a oferta pojawia się tylko na pytanie.</p>
+        <p>To jeden przypadek, a nie reguła. Ujawnienie niczego nie usprawiedliwia: {link(policy, "zasady")} zabraniają reklam i serwerów, które służą głównie promocji. U nas główna funkcja przydaje się bez kupowania czegokolwiek, a oferta pojawia się tylko na pytanie.</p>
       </>},
       {id: "potem", nav: "Potem", title: "Co zrobić po zgodzie", body: <>
         <ol>
           <li>Kliknij „Publish”. Wpis może pojawić się w katalogu dopiero po godzinie. {link(listing, "Nasz wygląda tak")}.</li>
-          <li>Opublikuj serwer w {link(registry, "oficjalnym rejestrze MCP")}. Da się to zrobić z GitHub Actions, bez dodatkowych haseł.</li>
+          <li>Opublikuj serwer w {link(registry, "oficjalnym rejestrze MCP")}. Pod nazwą <code>io.github.*</code> zrobisz to z GitHub Actions bez dodatkowych kluczy.</li>
           <li>Poczekaj na Glamę. {link(glama, "Importuje wpisy z rejestru")}, zwykle w ciągu godziny.</li>
           <li>PulseMCP na razie pomiń. {link(pulse, "Nie przyjmuje nowych zgłoszeń")} i sam odsyła do rejestru.</li>
           <li>Zaglądaj do panelu. Pokazuje, ile kont użyło narzędzi i jaki procent wywołań kończy się błędem.</li>
@@ -100,9 +103,11 @@ const copy: Record<Locale, GuideCopy> = {
         <ul>
           <li>A public server address that starts with https.</li>
           <li>A title and a <code>readOnlyHint</code> or <code>destructiveHint</code> annotation on every tool. {link(submission, "They are required")}.</li>
-          <li>A name, a one-liner of up to 200 characters and a description of up to 2,000.</li>
+          <li>A name, a one-liner of up to 200 characters and a description of up to 2,000. I wrote mine in English.</li>
           <li>Public pages for documentation and privacy, plus a support contact.</li>
           <li>Three use cases, each with the prompt a reviewer will type.</li>
+          <li>If the server requires sign-in: OAuth 2.0 and {link(policy, "a test account with sample data")}.</li>
+          <li>An icon. By default the directory takes the favicon from the server’s address.</li>
           <li>An email address that really receives mail. The directory team replies there.</li>
         </ul>
         <p>Our free server checks the titles and annotations. <a href={pluginUrl.en}>Add it to Claude</a> and type:</p>
@@ -113,7 +118,7 @@ const copy: Record<Locale, GuideCopy> = {
           <li><strong>Source.</strong> You add the server as a custom connector and state how people sign in.</li>
           <li><strong>Content.</strong> You see the tools read from the server, with descriptions and annotations. The reviewer sees the same.</li>
           <li><strong>Listing.</strong> Name, description, one to five categories and links.</li>
-          <li><strong>Test & launch.</strong> Use cases, and a confirmation that every tool has been run. MCP Inspector is enough.</li>
+          <li><strong>Test & launch.</strong> Use cases, and a confirmation that every tool has been run. The form accepts a test in MCP Inspector, but check the server in Claude itself too.</li>
           <li><strong>Data handling.</strong> Who owns the API, whether the server handles health data and whether it shows promoted content.</li>
           <li><strong>Compliance.</strong> Company details and seven acknowledgements.</li>
           <li><strong>Review and submit.</strong> A summary. Read all of it, because this is where our mistake showed up.</li>
@@ -127,12 +132,12 @@ const copy: Record<Locale, GuideCopy> = {
       </>},
       {id: "services", title: "A server that also mentions your services", body: <>
         <p>The directory prohibits advertising. Our server checks other people’s servers, but when asked it also returns the studio’s offer. For the promoted content question I chose “Other” and said so plainly. The submission was approved.</p>
-        <p>That is one case, not a rule. The main function was useful without buying anything, and the offer appears only when someone asks.</p>
+        <p>That is one case, not a rule. Disclosure excuses nothing: the {link(policy, "policy")} bans advertising and servers that exist mainly to promote. Our main function is useful without buying anything, and the offer appears only when someone asks.</p>
       </>},
       {id: "next", nav: "Next", title: "What to do after approval", body: <>
         <ol>
           <li>Click “Publish”. The listing can take up to an hour to appear. {link(listing, "Ours looks like this")}.</li>
-          <li>Publish the server in the {link(registry, "official MCP Registry")}. GitHub Actions can do it without any extra secrets.</li>
+          <li>Publish the server in the {link(registry, "official MCP Registry")}. Under an <code>io.github.*</code> name, GitHub Actions can do it without extra keys.</li>
           <li>Wait for Glama. It {link(glama, "imports registry entries")}, usually within the hour.</li>
           <li>Skip PulseMCP for now. It {link(pulse, "is not accepting submissions")} and points to the registry itself.</li>
           <li>Check the portal regularly. It shows how many accounts used your tools and what share of calls fail.</li>
