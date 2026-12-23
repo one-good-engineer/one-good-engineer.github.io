@@ -23,7 +23,7 @@ Directory approval is the platform's decision and no traffic figure is promised.
 
 [What an MCP server costs](https://onegoodengineer.pl/en/blog/mcp-server-cost/) ([po polsku](https://onegoodengineer.pl/blog/ile-kosztuje-serwer-mcp/)): this studio's prices next to published prices of two other companies, what raises the quote, running costs and when not to build one.
 
-[MCP tool annotations survey](https://onegoodengineer.pl/en/blog/mcp-tool-annotations-survey/) ([po polsku](https://onegoodengineer.pl/blog/adnotacje-narzedzi-mcp-badanie/)): of 455 public MCP servers that list tools without sign-in, one per randomly drawn domain, 44% have the tool titles and annotations the Claude directory requires, 67% the annotations ChatGPT requires and 36% both (23 December 2026). [Scripts and anonymised results](https://github.com/one-good-engineer/mcp/tree/main/research).
+[MCP tool annotations survey](https://onegoodengineer.pl/en/blog/mcp-tool-annotations-survey/) ([po polsku](https://onegoodengineer.pl/blog/adnotacje-narzedzi-mcp-badanie/)): of 455 public MCP servers that list tools without sign-in, one per randomly drawn domain, 44% have the tool titles and annotations the Claude directory requires, 67% the annotations ChatGPT requires and 36% both (23 December 2026). [Scripts and anonymised results](https://github.com/one-good-engineer/mcp/tree/main/research). The [GitHub Action](https://github.com/one-good-engineer/mcp#github-action) `one-good-engineer/mcp@check-v1` applies the same rules in CI.
 
 ## Use this studio from an AI assistant
 

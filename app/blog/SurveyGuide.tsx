@@ -12,6 +12,13 @@ const openaiGuidelines = "https://developers.openai.com/plugins/plugin-guideline
 const registry = "https://registry.modelcontextprotocol.io";
 const method = "https://github.com/one-good-engineer/mcp/tree/main/research";
 
+const action = "https://github.com/one-good-engineer/mcp#github-action";
+
+const ciStep = `- run: npm start &
+- uses: one-good-engineer/mcp@check-v1
+  with:
+    url: http://localhost:3000/mcp`;
+
 const readTool = `{
   "name": "search_orders",
   "title": "Search orders",
@@ -61,7 +68,9 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Narzędzie, które tylko odczytuje dane, spełnia zasady obu katalogów w takiej postaci:</p>
         <pre><code>{readTool}</code></pre>
         <p><code>openWorldHint</code> ustaw na <code>true</code>, gdy narzędzie sięga poza zamknięty zbiór danych, na przykład do internetu. Wartości wynikają z tego, co robi kod. Błędne „tylko odczyt” jest gorsze niż brak adnotacji, bo asystent może wtedy pominąć pytanie o zgodę.</p>
-        <p>Swój serwer sprawdzisz według tych samych zasad w <a href={pluginUrl.pl}>darmowej wtyczce</a>. Dalsze kroki opisuje tekst <a href={directoryGuideUrl.pl}>Jak dodać serwer MCP do katalogu Claude</a>.</p>
+        <p>Żeby błąd nie wrócił, dodaj {link(action, "moją akcję GitHub")} do testów. Przerywa je, gdy któreś narzędzie nie spełnia tych zasad:</p>
+        <pre><code>{ciStep}</code></pre>
+        <p>Pojedynczy serwer sprawdzisz według tych samych zasad w <a href={pluginUrl.pl}>darmowej wtyczce</a>. Dalsze kroki opisuje tekst <a href={directoryGuideUrl.pl}>Jak dodać serwer MCP do katalogu Claude</a>.</p>
       </>},
       {id: "metoda", nav: "Metoda", title: "Jak liczyłem i czego to nie mówi", body: <>
         <p>23 grudnia 2026 {link(registry, "oficjalny rejestr")} miał 102 336 aktywnych serwerów, a 66 962 z nich podawały zdalny adres bez wymaganych nagłówków. Należały do 39 683 domen. Wylosowałem 800 domen, każdą z równą szansą, i po jednym serwerze z każdej. 455 pokazało narzędzia, 281 wymagało logowania, a 64 nie odpowiedziały poprawnie.</p>
@@ -115,7 +124,9 @@ const copy: Record<Locale, GuideCopy> = {
         <p>A tool that only reads data meets both sets of rules in this form:</p>
         <pre><code>{readTool}</code></pre>
         <p>Set <code>openWorldHint</code> to <code>true</code> when the tool reaches beyond a closed set of data, for example to the internet. The values follow from what the code does. A wrong “read only” is worse than a missing annotation, because the assistant may then skip asking for consent.</p>
-        <p>My <a href={pluginUrl.en}>free plugin</a> checks your server against the same rules. For the next steps, read <a href={directoryGuideUrl.en}>How to submit an MCP server to the Claude directory</a>.</p>
+        <p>To keep the gap from coming back, add {link(action, "my GitHub Action")} to your tests. It fails them when a tool breaks these rules:</p>
+        <pre><code>{ciStep}</code></pre>
+        <p>For a one-off check, my <a href={pluginUrl.en}>free plugin</a> tests your server against the same rules. For the next steps, read <a href={directoryGuideUrl.en}>How to submit an MCP server to the Claude directory</a>.</p>
       </>},
       {id: "method", nav: "Method", title: "How I counted and what this does not say", body: <>
         <p>On 23 December 2026 the {link(registry, "official registry")} held 102,336 active servers, and 66,962 of them gave a remote address with no required headers. They belonged to 39,683 domains. I drew 800 domains with equal chances, and one server from each. 455 listed tools, 281 required sign-in and 64 did not answer correctly.</p>
