@@ -5,7 +5,7 @@ import {surveyUrl} from "../blog/SurveyGuide";
 
 export const endpoint = "https://mcp.onegoodengineer.pl/mcp";
 const repository = "https://github.com/one-good-engineer/mcp";
-const listings = [["Claude", "https://claude.ai/directory/one-good-engineer"], ["MCP Registry", "https://registry.modelcontextprotocol.io/?q=io.github.one-good-engineer%2Fmcp"], ["Glama", "https://glama.ai/mcp/connectors/io.github.one-good-engineer/mcp"]] as const;
+const listings = [["Claude", "https://claude.ai/directory/one-good-engineer"], ["MCP Registry", "https://registry.modelcontextprotocol.io/?q=io.github.one-good-engineer%2Fmcp"], ["Glama", "https://glama.ai/mcp/connectors/io.github.one-good-engineer/mcp"], ["Grok Build Directory", "https://grok-build.directory/plugins/one-good-engineer-mcp-directory-check"]] as const;
 const claudeCode = `claude plugin marketplace add one-good-engineer/mcp
 claude plugin install one-good-engineer@one-good-engineer`;
 
