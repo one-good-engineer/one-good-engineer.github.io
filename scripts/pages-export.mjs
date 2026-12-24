@@ -19,6 +19,8 @@ const routeSources = {
   "lokalne-ai-dla-firm": ["app/lokalne-ai-dla-firm"],
   blog: ["app/blog"],
   "en/blog": ["app/en/blog", "app/blog"],
+  "blog/mcp-czy-api": ["app/blog/mcp-czy-api", "app/blog/ApiGuide.tsx"],
+  "en/blog/mcp-vs-api": ["app/en/blog/mcp-vs-api", "app/blog/ApiGuide.tsx"],
   "blog/logowanie-oauth-serwer-mcp": ["app/blog/logowanie-oauth-serwer-mcp", "app/blog/SignInGuide.tsx"],
   "en/blog/mcp-oauth-claude-chatgpt": ["app/en/blog/mcp-oauth-claude-chatgpt", "app/blog/SignInGuide.tsx"],
   "blog/ile-kosztuje-serwer-mcp": ["app/blog/ile-kosztuje-serwer-mcp", "app/blog/CostGuide.tsx", "app/integracje-chatgpt-claude/packages.ts"],

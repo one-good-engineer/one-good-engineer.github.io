@@ -1,3 +1,4 @@
+import {apiUrl} from "../blog/ApiGuide";
 import {costUrl} from "../blog/CostGuide";
 import {brand, email, Footer, TopBar, type Locale} from "../SiteChrome";
 import {SITE} from "../site";
@@ -29,7 +30,7 @@ const copy = {
       ["Cursor, VS Code, Claude Code", "Serwer MCP, skill i instrukcja instalacji", "Oficjalny rejestr MCP i Twoja dokumentacja. Kluczowe, gdy sprzedajesz API."],
     ],
     surfacesLink: "Wymagania każdej platformy, ze źródłami",
-    pricesTitle: "Cztery zakresy, ceny netto.", pricesIntro: "Dokładną cenę i termin podaję po obejrzeniu API lub bazy, przed startem. Kod i konta w katalogach należą do Ciebie.", costLink: "Od czego zależy cena serwera MCP",
+    pricesTitle: "Cztery zakresy, ceny netto.", pricesIntro: "Dokładną cenę i termin podaję po obejrzeniu API lub bazy, przed startem. Kod i konta w katalogach należą do Ciebie.", apiLink: "MCP czy API: czego potrzebujesz", costLink: "Od czego zależy cena serwera MCP",
     proofTitle: "Najpierw zrobiłem to na własnym produkcie.", proofBody: "Agent Rynku to mój serwis z danymi giełdowymi. Przeszedł recenzję i jest w katalogu Claude. Jego serwer MCP działa publicznie, więc możesz go sprawdzić bez rozmowy ze mną. Wklej to polecenie do terminala albo podaj adres serwera swojemu asystentowi.",
     proof: [["92", "narzędzia na jednym serwerze"], ["6", "działa bez logowania, reszta po zgodzie OAuth"], ["2", "zwracają interaktywną kartę MCP App"]] as readonly Pair[],
     proofListing: "Zobacz wpis w katalogu Claude", proofLink: "Zobacz serwer Agenta Rynku", pluginLink: "Dodaj wtyczkę tego studia",
@@ -63,7 +64,7 @@ const copy = {
       ["Cursor, VS Code, Claude Code", "MCP server, skill and install instructions", "The official MCP registry and your documentation. Essential when you sell an API."],
     ],
     surfacesLink: "Requirements of each platform, with sources",
-    pricesTitle: "Four scopes, net prices.", pricesIntro: "You get the exact price and date after I look at the API or database, before work starts. The code and directory accounts belong to you.", costLink: "What an MCP server costs and why",
+    pricesTitle: "Four scopes, net prices.", pricesIntro: "You get the exact price and date after I look at the API or database, before work starts. The code and directory accounts belong to you.", apiLink: "MCP vs API: which one you need", costLink: "What an MCP server costs and why",
     proofTitle: "I did it on my own product first.", proofBody: "Agent Rynku is my stock market data service. It passed review and is listed in the Claude directory. Its MCP server is public, so you can check it without talking to me. Paste this command into a terminal, or give the server address to your assistant.",
     proof: [["92", "tools on one server"], ["6", "work without signing in, the rest after OAuth consent"], ["2", "return an interactive MCP App card"]] as readonly Pair[],
     proofListing: "See the Claude directory listing", proofLink: "See the Agent Rynku server", pluginLink: "Add this studio's plugin",
@@ -139,6 +140,7 @@ export default function IntegrationsPage({locale}: {locale: Locale}) {
             <thead><tr>{c.surfacesHead.map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
             <tbody>{c.surfaces.map(([where, what, how]) => <tr key={where}><th scope="row">{where}</th><td data-label={c.surfacesHead[1]}>{what}</td><td data-label={c.surfacesHead[2]}>{how}</td></tr>)}</tbody>
           </table>
+          <a className="text-link" href={apiUrl[locale]}>{c.apiLink}<span aria-hidden="true">→</span></a>
           <a className="text-link" href={articleUrl[locale]}>{c.surfacesLink}<span aria-hidden="true">→</span></a>
         </section>
 

@@ -21,6 +21,8 @@ Directory approval is the platform's decision and no traffic figure is promised.
 
 [How to submit a Claude connector (MCP server) to the directory](https://onegoodengineer.pl/en/blog/submit-mcp-server-to-claude-directory/) ([po polsku](https://onegoodengineer.pl/blog/jak-dodac-serwer-mcp-do-katalogu-claude/)) walks through the seven-step form, what to prepare and three mistakes from our own submission on 23 December 2026. The [agent skill](https://github.com/one-good-engineer/skills) prepares the same submission inside a repository.
 
+[MCP vs API](https://onegoodengineer.pl/en/blog/mcp-vs-api/) ([po polsku](https://onegoodengineer.pl/blog/mcp-czy-api/)): when an API is enough and when to add an MCP server. Tool names, descriptions and schemas take a median of 5,569 characters on 453 public servers, and 27,615 on servers with 16 or more tools (24 December 2026).
+
 [MCP OAuth for Claude and ChatGPT](https://onegoodengineer.pl/en/blog/mcp-oauth-claude-chatgpt/) ([po polsku](https://onegoodengineer.pl/blog/logowanie-oauth-serwer-mcp/)): what a server must publish so users can sign in, with data from 276 public servers (24 December 2026). 98% have everything needed to start sign-in, 93% also give the exact server address in `resource`, 41% support CIMD.
 
 [What an MCP server costs](https://onegoodengineer.pl/en/blog/mcp-server-cost/) ([po polsku](https://onegoodengineer.pl/blog/ile-kosztuje-serwer-mcp/)): this studio's prices next to published prices of two other companies, what raises the quote, running costs and when not to build one.

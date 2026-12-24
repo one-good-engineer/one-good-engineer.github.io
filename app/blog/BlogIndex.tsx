@@ -3,6 +3,7 @@ import {articleUrl} from "../integracje-chatgpt-claude/IntegrationsPage";
 import {packageUrl} from "../integracje-chatgpt-claude/packages.ts";
 import {Footer, TopBar, type Locale} from "../SiteChrome";
 import {OG_IMAGE, blogUrl} from "../site";
+import {apiMeta, apiUrl} from "./ApiGuide";
 import {costMeta, costUrl} from "./CostGuide";
 import {directoryGuideMeta, directoryGuideUrl} from "./DirectoryGuide";
 import {guideMeta} from "./PlatformGuide";
@@ -12,6 +13,7 @@ import {surveyMeta, surveyUrl} from "./SurveyGuide";
 type Entry = {href: string; date: string; title: string; description: string};
 
 const shared = (locale: Locale): Entry[] => [
+  {href: apiUrl[locale], date: "2026-12-24", ...apiMeta(locale)},
   {href: signInUrl[locale], date: "2026-12-24", ...signInMeta(locale)},
   {href: costUrl[locale], date: "2026-12-23", ...costMeta(locale)},
   {href: surveyUrl[locale], date: "2026-12-23", ...surveyMeta(locale)},
