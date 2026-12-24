@@ -19,7 +19,7 @@ Authorization: Bearer …`;
 const tool = `{
   "name": "get_order_status",
   "title": "Order status",
-  "description": "Use this when the customer asks where an order is or when it will arrive. Does not change the order.",
+  "description": "Use when a customer asks where an order is. Does not change it.",
   "inputSchema": {
     "type": "object",
     "properties": { "order_number": { "type": "string" } },
@@ -50,10 +50,10 @@ const copy: Record<Locale, GuideCopy> = {
           ["Kto wywołuje", "kod programisty", "asystent AI"],
           ["Kto wybiera funkcję", "programista, z góry", "model, w trakcie rozmowy"],
           ["Skąd wiadomo, co robi", "z dokumentacji", "z opisu narzędzia"],
-          ["Nowa funkcja", "zmiana w kodzie klienta", "asystent widzi ją na liście"],
+          ["Nowa funkcja", "zmiana w kodzie klienta", "nowe narzędzie na liście"],
           ["Gdzie znajdzie ją klient", "na Twojej stronie", "także w katalogach Claude i ChatGPT"],
         ]} />
-        <p>{link(intro, "MCP jest otwartym standardem")}, więc jeden serwer może działać w wielu asystentach.</p>
+        <p>Model może też korzystać z API, jeśli ktoś opisze mu je jako narzędzia w konkretnym programie. {link(intro, "MCP jest otwartym standardem")}, więc robisz to raz dla wielu asystentów. W ChatGPT nowe narzędzie opublikowanej wtyczki działa dopiero po automatycznej kontroli.</p>
       </>},
       {id: "przyklad", nav: "Przykład", title: "Ten sam status zamówienia na dwa sposoby", body: <>
         <p>Przez API programista musi znać adres, numer zamówienia i format odpowiedzi:</p>
@@ -89,10 +89,10 @@ const copy: Record<Locale, GuideCopy> = {
       </>},
       {id: "jak", nav: "Od API do MCP", title: "Jak przejść od API do MCP", body: <>
         <ol>
-          <li>Zapisz pięć pytań klientów. Każde narzędzie ma odpowiadać na pytanie, a nie na jeden adres w API.</li>
+          <li>Zapisz pięć pytań klientów. Każde narzędzie ma odpowiadać na pytanie, a nie być kopią jednego adresu w API.</li>
           <li>Zacznij od odczytu. Zapis dodaj później, jako osobne narzędzia.</li>
           <li>Zwracaj tylko pola potrzebne do odpowiedzi, a nie całą odpowiedź API.</li>
-          <li>Ustaw <a href={surveyUrl.pl}>tytuły i adnotacje</a>, bo wymagają ich katalogi.</li>
+          <li>Ustaw <a href={surveyUrl.pl}>adnotacje i tytuły</a>. Adnotacji wymagają oba katalogi, a Claude także tytułów.</li>
           <li>Jeśli dane należą do klienta, dodaj <a href={signInUrl.pl}>logowanie OAuth</a>.</li>
         </ol>
         <p>Ceny i to, co je podnosi, opisuje tekst <a href={costUrl.pl}>Ile kosztuje serwer MCP dla firmy</a>.</p>
@@ -121,10 +121,10 @@ const copy: Record<Locale, GuideCopy> = {
           ["Who calls it", "a developer’s code", "an AI assistant"],
           ["Who picks the function", "the developer, in advance", "the model, mid-conversation"],
           ["What explains it", "the documentation", "the tool description"],
-          ["A new function", "a change in client code", "the assistant sees it listed"],
+          ["A new function", "a change in client code", "a new tool in the list"],
           ["Where customers find it", "on your site", "also in the Claude and ChatGPT directories"],
         ]} />
-        <p>{link(intro, "MCP is an open standard")}, so one server can work in many assistants.</p>
+        <p>A model can also use an API if somebody describes it as tools inside one particular program. {link(intro, "MCP is an open standard")}, so you do that once for many assistants. In ChatGPT, a new tool in a published plugin works only after automated checks.</p>
       </>},
       {id: "example", nav: "Example", title: "The same order status, two ways", body: <>
         <p>With an API, a developer has to know the address, the order number and the response format:</p>
@@ -163,7 +163,7 @@ const copy: Record<Locale, GuideCopy> = {
           <li>Write down five customer questions. Each tool should answer a question, not mirror one API address.</li>
           <li>Start with reading. Add writing later, as separate tools.</li>
           <li>Return only the fields the answer needs, not the whole API response.</li>
-          <li>Set <a href={surveyUrl.en}>titles and annotations</a>, because the directories require them.</li>
+          <li>Set <a href={surveyUrl.en}>annotations and titles</a>. Both directories require annotations, and Claude also requires titles.</li>
           <li>If the data belongs to a customer, add <a href={signInUrl.en}>OAuth sign-in</a>.</li>
         </ol>
         <p>For prices and what raises them, read <a href={costUrl.en}>How much does an MCP server cost?</a></p>

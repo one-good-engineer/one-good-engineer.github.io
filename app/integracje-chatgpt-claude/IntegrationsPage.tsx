@@ -140,8 +140,7 @@ export default function IntegrationsPage({locale}: {locale: Locale}) {
             <thead><tr>{c.surfacesHead.map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
             <tbody>{c.surfaces.map(([where, what, how]) => <tr key={where}><th scope="row">{where}</th><td data-label={c.surfacesHead[1]}>{what}</td><td data-label={c.surfacesHead[2]}>{how}</td></tr>)}</tbody>
           </table>
-          <a className="text-link" href={apiUrl[locale]}>{c.apiLink}<span aria-hidden="true">→</span></a>
-          <a className="text-link" href={articleUrl[locale]}>{c.surfacesLink}<span aria-hidden="true">→</span></a>
+          <p className="surface-links"><a className="text-link" href={articleUrl[locale]}>{c.surfacesLink}<span aria-hidden="true">→</span></a><a className="text-link" href={apiUrl[locale]}>{c.apiLink}<span aria-hidden="true">→</span></a></p>
         </section>
 
         <section className="integrations-section integrations-prices section-pad" id={id.prices}>
