@@ -1,5 +1,6 @@
 import type {Locale} from "../SiteChrome";
 import {packages, pluginUrl} from "../integracje-chatgpt-claude/packages.ts";
+import {signInUrl} from "./SignInGuide";
 import {directoryGuideUrl} from "./DirectoryGuide";
 import GuideArticle, {Table, type GuideCopy} from "./GuideArticle";
 
@@ -40,7 +41,7 @@ const copy: Record<Locale, GuideCopy> = {
       </>},
       {id: "co-podnosi", nav: "Co podnosi cenę", title: "Co podnosi cenę", body: <>
         <ul>
-          <li><strong>Logowanie klienta.</strong> Dochodzi OAuth, zakresy uprawnień i pilnowanie, żeby nikt nie zobaczył cudzych danych.</li>
+          <li><strong>Logowanie klienta.</strong> Dochodzi <a href={signInUrl.pl}>OAuth</a>, zakresy uprawnień i pilnowanie, żeby nikt nie zobaczył cudzych danych.</li>
           <li><strong>Zapis.</strong> Rezerwacja albo zmiana zamówienia wymaga potwierdzeń i ochrony przed podwójnym wykonaniem.</li>
           <li><strong>Brak gotowego API.</strong> Serwer może czytać z bazy lub eksportu, ale ktoś musi ustalić, co znaczą dane.</li>
           <li><strong>Karty w rozmowie.</strong> Interaktywny widok w Twojej marce to osobny interfejs do zaprojektowania i sprawdzenia.</li>
@@ -99,7 +100,7 @@ const copy: Record<Locale, GuideCopy> = {
       </>},
       {id: "what-raises-it", nav: "What raises it", title: "What raises the price", body: <>
         <ul>
-          <li><strong>Customer sign-in.</strong> This adds OAuth, permission scopes and checks that nobody sees another customer’s data.</li>
+          <li><strong>Customer sign-in.</strong> This adds <a href={signInUrl.en}>OAuth</a>, permission scopes and checks that nobody sees another customer’s data.</li>
           <li><strong>Writing.</strong> A booking or an order change needs confirmation and protection against running twice.</li>
           <li><strong>No existing API.</strong> The server can read a database or an export, but somebody has to establish what the data means.</li>
           <li><strong>Cards in the conversation.</strong> An interactive view in your brand is a separate interface to design and test.</li>

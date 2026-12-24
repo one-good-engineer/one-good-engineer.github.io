@@ -2,6 +2,7 @@ import {articleUrl} from "../integracje-chatgpt-claude/IntegrationsPage";
 import type {Locale} from "../SiteChrome";
 import {directoryGuideUrl} from "./DirectoryGuide";
 import GuideArticle, {type GuideCopy} from "./GuideArticle";
+import {signInUrl} from "./SignInGuide";
 import {surveyUrl} from "./SurveyGuide";
 
 const link = (href: string, label: string) => <a href={href} target="_blank" rel="noreferrer">{label}</a>;
@@ -47,7 +48,7 @@ const copy: Record<Locale, GuideCopy> = {
         <h3>Claude</h3>
         <p>Własny serwer MCP każdy może dodać ręcznie, ale dokumentacja Anthropic mówi wprost: {link(claudeSuggested, "konektory spoza katalogu nigdy nie są podpowiadane")}. Te z katalogu mogą być, gdy pasują do zadania użytkownika. Osobnego zapisu nie ma.</p>
         <p>Do {link(claudeSubmission, "zgłoszenia")} przygotuj:</p>
-        <ul><li>tytuł i oznaczenie odczytu albo zapisu przy każdym narzędziu (<a href={surveyUrl.pl}>komplet ma 44% serwerów</a>),</li><li>OAuth 2.0, jeśli serwer wymaga logowania,</li><li>politykę prywatności, dokumentację i kontakt do wsparcia,</li><li>{link(claudePolicy, "konto testowe z danymi i co najmniej trzy przykłady użycia")}.</li></ul>
+        <ul><li>tytuł i oznaczenie odczytu albo zapisu przy każdym narzędziu (<a href={surveyUrl.pl}>komplet ma 44% serwerów</a>),</li><li><a href={signInUrl.pl}>OAuth 2.0</a>, jeśli serwer wymaga logowania,</li><li>politykę prywatności, dokumentację i kontakt do wsparcia,</li><li>{link(claudePolicy, "konto testowe z danymi i co najmniej trzy przykłady użycia")}.</li></ul>
         <p>Skille zgłasza się w paczce jako {link(claudePlugins, "wtyczkę")}, z repozytorium na GitHubie, które przed publikacją musi być publiczne. Zdalny serwer MCP zgłaszasz wtedy osobno.</p>
         <p>Jak wygląda formularz krok po kroku, opisałem w tekście <a href={directoryGuideUrl.pl}>Jak dodać serwer MCP do katalogu Claude</a>.</p>
         <h3>ChatGPT</h3>
@@ -101,7 +102,7 @@ const copy: Record<Locale, GuideCopy> = {
         <h3>Claude</h3>
         <p>Anyone can add their own MCP server by hand, but Anthropic&apos;s documentation is explicit: {link(claudeSuggested, "connectors outside the directory are never suggested")}. Directory ones can be, when they fit the user&apos;s task. There is no separate opt-in.</p>
         <p>For the {link(claudeSubmission, "submission")}, prepare:</p>
-        <ul><li>a title and a read or write annotation on every tool (<a href={surveyUrl.en}>44% of servers have them</a>),</li><li>OAuth 2.0 if the server requires sign-in,</li><li>a privacy policy, documentation and a support contact,</li><li>{link(claudePolicy, "a test account with data and at least three usage examples")}.</li></ul>
+        <ul><li>a title and a read or write annotation on every tool (<a href={surveyUrl.en}>44% of servers have them</a>),</li><li><a href={signInUrl.en}>OAuth 2.0</a> if the server requires sign-in,</li><li>a privacy policy, documentation and a support contact,</li><li>{link(claudePolicy, "a test account with data and at least three usage examples")}.</li></ul>
         <p>Skills are submitted in a bundle as a {link(claudePlugins, "plugin")}, from a GitHub repository that must be public before the listing goes live. A remote MCP server is then submitted separately.</p>
         <p>For the form itself, step by step, read <a href={directoryGuideUrl.en}>How to submit an MCP server to the Claude directory</a>.</p>
         <h3>ChatGPT</h3>
