@@ -25,6 +25,7 @@ const authorization = `{
   "issuer": "https://auth.example.com",
   "authorization_endpoint": "https://auth.example.com/authorize",
   "token_endpoint": "https://auth.example.com/token",
+  "response_types_supported": ["code"],
   "registration_endpoint": "https://auth.example.com/register",
   "code_challenge_methods_supported": ["S256"],
   "token_endpoint_auth_methods_supported": ["none"],
@@ -32,7 +33,11 @@ const authorization = `{
 }`;
 
 const commands = `curl -si -X POST https://mcp.example.com/mcp \\
-  -H 'content-type: application/json' -d '{}' | grep -i www-authenticate
+  -H 'content-type: application/json' \\
+  -H 'accept: application/json, text/event-stream' \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{
+    "protocolVersion":"2025-11-25","capabilities":{},
+    "clientInfo":{"name":"test","version":"1"}}}' | grep -i www-authenticate
 
 curl -s https://mcp.example.com/.well-known/oauth-protected-resource/mcp
 
@@ -41,7 +46,7 @@ curl -s https://auth.example.com/.well-known/oauth-authorization-server`;
 const copy: Record<Locale, GuideCopy> = {
   pl: {
     title: "Logowanie OAuth w serwerze MCP dla Claude i ChatGPT",
-    description: "Co serwer MCP musi udostępnić, żeby użytkownik mógł się zalogować z Claude i ChatGPT. Trzy dokumenty, test w terminalu i dane z 276 serwerów.",
+    description: "Co serwer MCP musi udostępnić, żeby użytkownik mógł się zalogować z Claude i ChatGPT. Trzy odpowiedzi, test w terminalu i dane z 276 serwerów.",
     date: "24 grudnia 2026", author: "Krystian Gwizdała",
     lead: "Asystent musi sam znaleźć Twoje logowanie, zanim pokaże je użytkownikowi. Sprawdziłem, co udostępnia 276 publicznych serwerów MCP, które wymagają logowania. 98% ma komplet informacji potrzebnych na start.",
     short: "W skrócie",
@@ -70,7 +75,7 @@ const copy: Record<Locale, GuideCopy> = {
           ["Dokument klienta (CIMD)", "112 z 276", "41%"],
           ["Wszystko, by zacząć logowanie", "271 z 276", "98%"],
         ]} />
-        <p>Ostatni wiersz oznacza oba dokumenty, S256 oraz DCR lub CIMD. Nie obejmuje zgodności pola <code>resource</code>. Z nią komplet ma 256 serwerów, czyli 93%.</p>
+        <p>Ostatni wiersz oznacza oba dokumenty, S256 oraz DCR lub CIMD. Nie obejmuje zgodności pola <code>resource</code>. Z nią komplet ma 256 serwerów, czyli 93%. Na 3 serwerach z kompletem <code>issuer</code> różni się też od adresu w opisie zasobu końcowym ukośnikiem, a powinien być identyczny.</p>
         <p>To znacznie lepiej niż przy <a href={surveyUrl.pl}>adnotacjach narzędzi</a>, gdzie zasady obu katalogów spełnia 36%. Moim zdaniem powód jest prosty: bez logowania serwer nie działa i autor od razu to widzi. Brakującej adnotacji nie widać.</p>
       </>},
       {id: "resource", nav: "Pole resource", title: "Pole resource musi być dokładnym adresem", body: <>
@@ -78,12 +83,12 @@ const copy: Record<Locale, GuideCopy> = {
         <ul>
           <li>10 podawało samą domenę, bez ścieżki takiej jak <code>/mcp</code>,</li>
           <li>3 różniły się tylko ukośnikiem na końcu,</li>
-          <li>2 wskazywały inną ścieżkę.</li>
+          <li>2 różniły się inaczej: inną ścieżką albo brakiem parametru z adresu.</li>
         </ul>
         <p>Porównywałem z adresem z oficjalnego rejestru. Nie próbowałem się logować, więc nie wiem, ile z tych połączeń naprawdę się nie udaje.</p>
       </>},
       {id: "cimd-dcr", nav: "CIMD czy DCR", title: "CIMD czy DCR", body: <>
-        <p>Asystent musi się przedstawić Twojemu serwerowi logowania. Może to zrobić na dwa sposoby:</p>
+        <p>Asystent musi się przedstawić Twojemu serwerowi logowania. Bez ręcznego zakładania klienta może to zrobić na dwa sposoby:</p>
         <ul>
           <li><strong>DCR:</strong> rejestruje się automatycznie i dostaje własny identyfikator. Claude robi to przy każdym nowym połączeniu, więc liczba zapisanych klientów szybko rośnie.</li>
           <li><strong>CIMD:</strong> podaje adres publicznego dokumentu, w którym opisuje siebie. Rejestracji nie ma.</li>
@@ -92,13 +97,13 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Sam klucz API nie wystarczy na obu platformach. Claude przyjmuje go we własnych konektorach, a ChatGPT według dokumentacji nie wysyła własnych kluczy API.</p>
       </>},
       {id: "test", nav: "Test", title: "Jak sprawdzić swój serwer", body: <>
-        <p>Podstaw swoje adresy. Pierwsze polecenie ma pokazać nagłówek z <code>resource_metadata</code>, a dwa pozostałe dokumenty JSON:</p>
+        <p>Podstaw swoje adresy. Pierwsze polecenie ma pokazać nagłówek z <code>resource_metadata</code>, a dwa pozostałe dokumenty JSON. Jeśli trzecie zwraca 404, spróbuj <code>/.well-known/openid-configuration</code>:</p>
         <pre><code>{commands}</code></pre>
         <p>Porównaj <code>resource</code> z adresem serwera znak po znaku. Potem zaloguj się naprawdę z Claude i ChatGPT, bo te polecenia nie sprawdzają samego logowania. Przed zgłoszeniem przeczytaj, <a href={directoryGuideUrl.pl}>jak dodać serwer MCP do katalogu Claude</a>.</p>
       </>},
       {id: "metoda", nav: "Metoda", title: "Jak liczyłem", body: <>
         <p>To ciąg dalszy badania adnotacji. Z 800 wylosowanych domen 281 serwerów wymagało logowania. 24 grudnia 2026 wysłałem do nich powitanie bez tokena, a 276 odpowiedziało statusem 401. Potem odczytałem ich publiczne dokumenty. Nie rejestrowałem klientów i nie zaczynałem logowania.</p>
-        <p>Drugi, niezależny skrypt dał ten sam wynik dla wszystkich 276 serwerów.</p>
+        <p>Drugi, niezależny skrypt potwierdził S256, DCR, CIMD i zgodność <code>resource</code> na wszystkich 276 serwerach.</p>
         <ul>
           <li>Losowanie pominęło serwery, które w rejestrze wymagają własnego nagłówka, na przykład klucza API. Wynik ich nie opisuje.</li>
           <li>Pełne metadane nie dowodzą, że logowanie działa do końca.</li>
@@ -139,7 +144,7 @@ const copy: Record<Locale, GuideCopy> = {
           ["Client ID metadata documents (CIMD)", "112 of 276", "41%"],
           ["Everything needed to start sign-in", "271 of 276", "98%"],
         ]} />
-        <p>The last row means both documents, S256, and either DCR or CIMD. It does not include a matching <code>resource</code> field. With that, 256 servers have the full set, or 93%.</p>
+        <p>The last row means both documents, S256, and either DCR or CIMD. It does not include a matching <code>resource</code> field. With that, 256 servers have the full set, or 93%. On 3 servers with everything else in place, <code>issuer</code> also differs by a final slash from the address in the resource metadata, though the two should be identical.</p>
         <p>This is far better than for <a href={surveyUrl.en}>tool annotations</a>, where 36% meet the rules of both directories. I think the reason is simple: without sign-in the server does not work and its author notices at once. A missing annotation is invisible.</p>
       </>},
       {id: "resource", nav: "The resource field", title: "The resource field must be the exact address", body: <>
@@ -147,12 +152,12 @@ const copy: Record<Locale, GuideCopy> = {
         <ul>
           <li>10 gave only the domain, without a path such as <code>/mcp</code>,</li>
           <li>3 differed only by a final slash,</li>
-          <li>2 pointed to another path.</li>
+          <li>2 differed in another way: a different path or a missing query string.</li>
         </ul>
         <p>I compared it with the address in the official registry. I did not try to sign in, so I do not know how many of these connections really fail.</p>
       </>},
       {id: "cimd-dcr", nav: "CIMD or DCR", title: "CIMD or DCR", body: <>
-        <p>The assistant has to identify itself to your authorization server. There are two ways:</p>
+        <p>The assistant has to identify itself to your authorization server. Without a client created by hand, there are two ways:</p>
         <ul>
           <li><strong>DCR:</strong> it registers automatically and receives its own identifier. Claude does this on every fresh connection, so the number of stored clients grows quickly.</li>
           <li><strong>CIMD:</strong> it gives the address of a public document that describes it. There is no registration.</li>
@@ -161,13 +166,13 @@ const copy: Record<Locale, GuideCopy> = {
         <p>An API key alone does not cover both platforms. Claude accepts one in custom connectors, while ChatGPT, according to its documentation, does not send custom API keys.</p>
       </>},
       {id: "test", nav: "Test", title: "How to check your server", body: <>
-        <p>Put in your own addresses. The first command should print a header with <code>resource_metadata</code>, and the other two should print JSON documents:</p>
+        <p>Put in your own addresses. The first command should print a header with <code>resource_metadata</code>, and the other two should print JSON documents. If the third returns 404, try <code>/.well-known/openid-configuration</code>:</p>
         <pre><code>{commands}</code></pre>
         <p>Compare <code>resource</code> with the server address character by character. Then sign in for real from Claude and ChatGPT, because these commands do not test the sign-in itself. Before you submit, read <a href={directoryGuideUrl.en}>how to submit an MCP server to the Claude directory</a>.</p>
       </>},
       {id: "method", nav: "Method", title: "How I counted", body: <>
         <p>This continues the annotation survey. Of the 800 domains drawn there, 281 servers required sign-in. On 24 December 2026 I sent them a handshake without a token, and 276 answered with status 401. I then read their public documents. I registered no clients and started no sign-in.</p>
-        <p>A second, independent script gave the same result for all 276 servers.</p>
+        <p>A second, independent script confirmed S256, DCR, CIMD and the <code>resource</code> match on all 276 servers.</p>
         <ul>
           <li>The draw left out servers whose registry entry requires a custom header, such as an API key. The result does not describe them.</li>
           <li>Complete metadata does not prove that sign-in works to the end.</li>
