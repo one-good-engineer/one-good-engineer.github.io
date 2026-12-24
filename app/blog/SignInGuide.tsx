@@ -1,4 +1,5 @@
 import type {Locale} from "../SiteChrome";
+import {pluginUrl} from "../integracje-chatgpt-claude/packages.ts";
 import {directoryGuideUrl} from "./DirectoryGuide";
 import GuideArticle, {Table, type GuideCopy} from "./GuideArticle";
 import {surveyUrl} from "./SurveyGuide";
@@ -82,7 +83,7 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Claude wymaga, żeby <code>resource</code> było takie samo jak adres, który wpisuje użytkownik, razem ze ścieżką. Na 15 serwerach, które mają opis zasobu, było inne:</p>
         <ul>
           <li>10 podawało samą domenę, bez ścieżki takiej jak <code>/mcp</code>,</li>
-          <li>3 różniły się tylko ukośnikiem na końcu,</li>
+          <li>3 różniły się tylko ukośnikiem na końcu, w tym 2 miały adres bez ścieżki, a tam oba zapisy oznaczają to samo miejsce,</li>
           <li>2 różniły się inaczej: inną ścieżką albo brakiem parametru z adresu.</li>
         </ul>
         <p>Porównywałem z adresem z oficjalnego rejestru. Nie próbowałem się logować, więc nie wiem, ile z tych połączeń naprawdę się nie udaje.</p>
@@ -97,7 +98,8 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Sam klucz API nie wystarczy na obu platformach. Claude przyjmuje go we własnych konektorach, a ChatGPT według dokumentacji nie wysyła własnych kluczy API.</p>
       </>},
       {id: "test", nav: "Test", title: "Jak sprawdzić swój serwer", body: <>
-        <p>Podstaw swoje adresy. Pierwsze polecenie ma pokazać nagłówek z <code>resource_metadata</code>, a dwa pozostałe dokumenty JSON. Jeśli trzecie zwraca 404, spróbuj <code>/.well-known/openid-configuration</code>:</p>
+        <p>Najszybciej zrobisz to <a href={pluginUrl.pl}>darmową wtyczką</a>. Podajesz adres, a ona sprawdza odpowiedź 401, pole <code>resource</code> i S256.</p>
+        <p>To samo w terminalu, po podstawieniu swoich adresów. Pierwsze polecenie ma pokazać nagłówek z <code>resource_metadata</code>, a dwa pozostałe dokumenty JSON. Jeśli trzecie zwraca 404, spróbuj <code>/.well-known/openid-configuration</code>:</p>
         <pre><code>{commands}</code></pre>
         <p>Porównaj <code>resource</code> z adresem serwera znak po znaku. Potem zaloguj się naprawdę z Claude i ChatGPT, bo te polecenia nie sprawdzają samego logowania. Przed zgłoszeniem przeczytaj, <a href={directoryGuideUrl.pl}>jak dodać serwer MCP do katalogu Claude</a>.</p>
       </>},
@@ -151,7 +153,7 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Claude requires <code>resource</code> to equal the address the user enters, including the path. On 15 of the servers with resource metadata it did not:</p>
         <ul>
           <li>10 gave only the domain, without a path such as <code>/mcp</code>,</li>
-          <li>3 differed only by a final slash,</li>
+          <li>3 differed only by a final slash, and 2 of those had an address without a path, where both spellings mean the same place,</li>
           <li>2 differed in another way: a different path or a missing query string.</li>
         </ul>
         <p>I compared it with the address in the official registry. I did not try to sign in, so I do not know how many of these connections really fail.</p>
@@ -166,7 +168,8 @@ const copy: Record<Locale, GuideCopy> = {
         <p>An API key alone does not cover both platforms. Claude accepts one in custom connectors, while ChatGPT, according to its documentation, does not send custom API keys.</p>
       </>},
       {id: "test", nav: "Test", title: "How to check your server", body: <>
-        <p>Put in your own addresses. The first command should print a header with <code>resource_metadata</code>, and the other two should print JSON documents. If the third returns 404, try <code>/.well-known/openid-configuration</code>:</p>
+        <p>The quickest way is my <a href={pluginUrl.en}>free plugin</a>. Give it the address and it checks the 401 response, the <code>resource</code> field and S256.</p>
+        <p>The same in a terminal, with your own addresses put in. The first command should print a header with <code>resource_metadata</code>, and the other two should print JSON documents. If the third returns 404, try <code>/.well-known/openid-configuration</code>:</p>
         <pre><code>{commands}</code></pre>
         <p>Compare <code>resource</code> with the server address character by character. Then sign in for real from Claude and ChatGPT, because these commands do not test the sign-in itself. Before you submit, read <a href={directoryGuideUrl.en}>how to submit an MCP server to the Claude directory</a>.</p>
       </>},
