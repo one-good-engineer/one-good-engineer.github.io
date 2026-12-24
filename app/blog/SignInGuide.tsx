@@ -101,7 +101,7 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Najszybciej zrobisz to <a href={pluginUrl.pl}>darmową wtyczką</a>. Podajesz adres, a ona sprawdza odpowiedź 401, pole <code>resource</code> i S256.</p>
         <p>To samo w terminalu, po podstawieniu swoich adresów. Pierwsze polecenie ma pokazać nagłówek z <code>resource_metadata</code>, a dwa pozostałe dokumenty JSON. Jeśli trzecie zwraca 404, spróbuj <code>/.well-known/openid-configuration</code>:</p>
         <pre><code>{commands}</code></pre>
-        <p>Porównaj <code>resource</code> z adresem serwera znak po znaku. Potem zaloguj się naprawdę z Claude i ChatGPT, bo te polecenia nie sprawdzają samego logowania. Przed zgłoszeniem przeczytaj, <a href={directoryGuideUrl.pl}>jak dodać serwer MCP do katalogu Claude</a>.</p>
+        <p>Porównaj <code>resource</code> z adresem serwera znak po znaku. Potem zaloguj się naprawdę z Claude i ChatGPT, bo te polecenia nie sprawdzają samego logowania. Przed zgłoszeniem przeczytaj, <a href={directoryGuideUrl.pl}>jak dodać konektor (serwer MCP) do katalogu Claude</a>.</p>
       </>},
       {id: "metoda", nav: "Metoda", title: "Jak liczyłem", body: <>
         <p>To ciąg dalszy badania adnotacji. Z 800 wylosowanych domen 281 serwerów wymagało logowania. 24 grudnia 2026 wysłałem do nich powitanie bez tokena, a 276 odpowiedziało statusem 401. Potem odczytałem ich publiczne dokumenty. Nie rejestrowałem klientów i nie zaczynałem logowania.</p>
@@ -171,7 +171,7 @@ const copy: Record<Locale, GuideCopy> = {
         <p>The quickest way is my <a href={pluginUrl.en}>free plugin</a>. Give it the address and it checks the 401 response, the <code>resource</code> field and S256.</p>
         <p>The same in a terminal, with your own addresses put in. The first command should print a header with <code>resource_metadata</code>, and the other two should print JSON documents. If the third returns 404, try <code>/.well-known/openid-configuration</code>:</p>
         <pre><code>{commands}</code></pre>
-        <p>Compare <code>resource</code> with the server address character by character. Then sign in for real from Claude and ChatGPT, because these commands do not test the sign-in itself. Before you submit, read <a href={directoryGuideUrl.en}>how to submit an MCP server to the Claude directory</a>.</p>
+        <p>Compare <code>resource</code> with the server address character by character. Then sign in for real from Claude and ChatGPT, because these commands do not test the sign-in itself. Before you submit, read <a href={directoryGuideUrl.en}>how to submit a Claude connector (MCP server) to the directory</a>.</p>
       </>},
       {id: "method", nav: "Method", title: "How I counted", body: <>
         <p>This continues the annotation survey. Of the 800 domains drawn there, 281 servers required sign-in. On 24 December 2026 I sent them a handshake without a token, and 276 answered with status 401. I then read their public documents. I registered no clients and started no sign-in.</p>

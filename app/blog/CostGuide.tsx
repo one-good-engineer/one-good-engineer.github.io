@@ -71,7 +71,7 @@ const copy: Record<Locale, GuideCopy> = {
           <li>Informację, czy dane są publiczne, czy należą do klienta.</li>
           <li>Listę czynności, które asystent ma wykonywać, jeśli sam odczyt nie wystarczy.</li>
         </ol>
-        <p>Zapytaj każdego wykonawcę, czy cena obejmuje testy w ChatGPT i Claude, zgłoszenia do katalogów i poprawki po uwagach recenzenta. Gotowy serwer sprawdzisz <a href={pluginUrl.pl}>darmową wtyczką</a>, a samo zgłoszenie opisuje tekst <a href={directoryGuideUrl.pl}>Jak dodać serwer MCP do katalogu Claude</a>.</p>
+        <p>Zapytaj każdego wykonawcę, czy cena obejmuje testy w ChatGPT i Claude, zgłoszenia do katalogów i poprawki po uwagach recenzenta. Gotowy serwer sprawdzisz <a href={pluginUrl.pl}>darmową wtyczką</a>, a samo zgłoszenie opisuje tekst <a href={directoryGuideUrl.pl}>Jak dodać konektor (serwer MCP) do katalogu Claude</a>.</p>
       </>},
     ],
     ctaTitle: "Podam cenę dla Twojego produktu.", ctaBody: "Wystarczy adres i jedno pytanie, które zadałby klient. Odpiszę, czy integracja ma sens i od czego zacząć.", ctaButton: "Zapytaj o cenę", ctaPrices: "Zakresy i ceny", footer: "Poradnik · koszt serwera MCP",
@@ -130,7 +130,7 @@ const copy: Record<Locale, GuideCopy> = {
           <li>Whether the data is public or belongs to a customer.</li>
           <li>The actions the assistant should perform, if reading is not enough.</li>
         </ol>
-        <p>Ask every contractor whether the price covers tests in ChatGPT and Claude, directory submissions and fixes after reviewer comments. You can check a finished server with my <a href={pluginUrl.en}>free plugin</a>, and <a href={directoryGuideUrl.en}>How to submit an MCP server to the Claude directory</a> covers the submission itself.</p>
+        <p>Ask every contractor whether the price covers tests in ChatGPT and Claude, directory submissions and fixes after reviewer comments. You can check a finished server with my <a href={pluginUrl.en}>free plugin</a>, and <a href={directoryGuideUrl.en}>How to submit a Claude connector (MCP server) to the directory</a> covers the submission itself.</p>
       </>},
     ],
     ctaTitle: "I will price it for your product.", ctaBody: "Send the address and one question a customer would ask. I will reply whether an integration makes sense and where to start.", ctaButton: "Ask for a price", ctaPrices: "Scope and prices", footer: "Guide · MCP server cost",

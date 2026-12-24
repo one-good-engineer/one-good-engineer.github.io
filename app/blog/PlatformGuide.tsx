@@ -50,7 +50,7 @@ const copy: Record<Locale, GuideCopy> = {
         <p>Do {link(claudeSubmission, "zgłoszenia")} przygotuj:</p>
         <ul><li>tytuł i oznaczenie odczytu albo zapisu przy każdym narzędziu (<a href={surveyUrl.pl}>komplet ma 44% serwerów</a>),</li><li><a href={signInUrl.pl}>OAuth 2.0</a>, jeśli serwer wymaga logowania,</li><li>politykę prywatności, dokumentację i kontakt do wsparcia,</li><li>{link(claudePolicy, "konto testowe z danymi i co najmniej trzy przykłady użycia")}.</li></ul>
         <p>Skille zgłasza się w paczce jako {link(claudePlugins, "wtyczkę")}, z repozytorium na GitHubie, które przed publikacją musi być publiczne. Zdalny serwer MCP zgłaszasz wtedy osobno.</p>
-        <p>Jak wygląda formularz krok po kroku, opisałem w tekście <a href={directoryGuideUrl.pl}>Jak dodać serwer MCP do katalogu Claude</a>.</p>
+        <p>Jak wygląda formularz krok po kroku, opisałem w tekście <a href={directoryGuideUrl.pl}>Jak dodać konektor (serwer MCP) do katalogu Claude</a>.</p>
         <h3>ChatGPT</h3>
         <p>W ChatGPT zgłaszasz wtyczkę. Wtyczka może zawierać {link(openaiSubmission, "połączenia MCP, skille albo oba te elementy")}, a interfejs jest opcjonalny. Potrzebujesz:</p>
         <ul><li>zweryfikowanej tożsamości osoby lub firmy oraz domeny,</li><li>pięciu testów pozytywnych i trzech negatywnych,</li><li>nagrania pokazującego działanie,</li><li>polityki prywatności i {link(openaiGuidelines, "konta demo z przykładowymi danymi")}.</li></ul>
@@ -104,7 +104,7 @@ const copy: Record<Locale, GuideCopy> = {
         <p>For the {link(claudeSubmission, "submission")}, prepare:</p>
         <ul><li>a title and a read or write annotation on every tool (<a href={surveyUrl.en}>44% of servers have them</a>),</li><li><a href={signInUrl.en}>OAuth 2.0</a> if the server requires sign-in,</li><li>a privacy policy, documentation and a support contact,</li><li>{link(claudePolicy, "a test account with data and at least three usage examples")}.</li></ul>
         <p>Skills are submitted in a bundle as a {link(claudePlugins, "plugin")}, from a GitHub repository that must be public before the listing goes live. A remote MCP server is then submitted separately.</p>
-        <p>For the form itself, step by step, read <a href={directoryGuideUrl.en}>How to submit an MCP server to the Claude directory</a>.</p>
+        <p>For the form itself, step by step, read <a href={directoryGuideUrl.en}>How to submit a Claude connector (MCP server) to the directory</a>.</p>
         <h3>ChatGPT</h3>
         <p>In ChatGPT you submit a plugin. It can include {link(openaiSubmission, "MCP connections, skills, or both")}, and the interface is optional. You need:</p>
         <ul><li>a verified individual or business identity, and a verified domain,</li><li>five positive and three negative test cases,</li><li>a video walkthrough,</li><li>a privacy policy and {link(openaiGuidelines, "a demo account with sample data")}.</li></ul>

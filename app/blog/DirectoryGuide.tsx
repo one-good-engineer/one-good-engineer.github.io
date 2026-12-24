@@ -22,7 +22,7 @@ is ready for the Claude directory.`;
 
 const copy: Record<Locale, GuideCopy> = {
   pl: {
-    title: "Jak dodać serwer MCP do katalogu Claude",
+    title: "Jak dodać konektor (serwer MCP) do katalogu Claude",
     description: "Formularz zgłoszenia krok po kroku, trzy pułapki i lista rzeczy do przygotowania. Z własnego zgłoszenia z 23 grudnia 2026.",
     date: "23 grudnia 2026", author: "Krystian Gwizdała",
     lead: "23 grudnia 2026 zgłosiłem do katalogu Claude własny serwer MCP. Formularz zapowiadał kilka tygodni czekania, a zgoda przyszła w niecałe 20 minut. Opisuję, o co pytają i co po drodze poszło nie tak.",
@@ -85,7 +85,7 @@ const copy: Record<Locale, GuideCopy> = {
     ctaTitle: "Mogę to zrobić za Ciebie.", ctaBody: "Podaj adres serwera albo produktu. Odpiszę, czego brakuje do zgłoszenia.", ctaButton: "Opisz swój produkt", ctaPrices: "Zakresy i ceny", footer: "Poradnik · katalog Claude i serwery MCP",
   },
   en: {
-    title: "How to submit an MCP server to the Claude directory",
+    title: "How to submit a Claude connector (MCP server) to the directory",
     description: "The submission form step by step, three traps and a list of what to prepare. From my own submission on 23 December 2026.",
     date: "23 December 2026", author: "Krystian Gwizdała",
     lead: "On 23 December 2026 I submitted my own MCP server to the Claude directory. The form warned of a few weeks of waiting, and approval came in under 20 minutes. Here is what it asks and what went wrong on the way.",
